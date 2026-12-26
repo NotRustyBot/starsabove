@@ -4,7 +4,8 @@
         "0": {
             "x": -525,
             "y": 25,
-            "type": "star2"
+            "type": "star2",
+            "repeater": true
         },
         "1": {
             "x": -563.939,

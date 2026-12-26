@@ -4,10 +4,14 @@ import { game } from "./game";
 import { Slot } from "./constellation";
 import { Vector } from "./vector";
 
+export type Emission = (a: Slot, b: Slot) => boolean;
+
+
 export class Pulse {
     sprite: Sprite;
 
-    constructor(public from: Slot, public to: Slot, public score: number) {
+    constructor(public from: Slot, public to: Slot, public score: number, public emissionSet: Array<Emission>) {
+        emissionSet.push((a, b) => (a == from || a == to) && (b == from || b == to));
         this.sprite = new Sprite(asset("pulse"));
         game.constellationContainer.addChild(this.sprite);
         this.sprite.anchor.set(0.5);
@@ -22,15 +26,15 @@ export class Pulse {
 
     update() {
         this.life += game.dt;
-        const lerp = this.life / this.distance * 100;
+        const lerp = this.life / this.distance * 100 * (1 + this.life);
         const v = Vector.lerp(this.from.position, this.to.position, lerp);
         this.sprite.position.set(v.x, v.y);
         this.sprite.alpha = 1 - lerp;
         this.sprite.scale.set(this.life * 0.3 + 0.1, this.life);
         if (lerp > 1) {
-            game.score?.add(this.score, this.sprite);
+            game.score?.add(this.score, { position: this.to.position });
             this.destroy();
-            game.constellation.check();
+            this.to.star!.hit(this);
         }
     }
 

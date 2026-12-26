@@ -90,3 +90,23 @@ export function sound(file: Bundle_soundAliases) {
 export function pixelated(sprite: { texture: Texture }) {
     sprite.texture.source.scaleMode = "nearest";
 }
+
+export function createEasing(easing: Readonly<Record<string, number>>) {
+    const frames = Object.entries(easing)
+        .map(([key, value]) => ({ key: Number(key), value }))
+        .sort((a, b) => a.key - b.key)
+
+    if (frames.length < 2 || frames[0].key !== 0 || frames[frames.length - 1].key !== 1) {
+        throw new Error('An easing curve requires keyframes at key 0 and key 1.')
+    }
+
+    return (x: number) => {
+        const key = Math.min(1, Math.max(0, x))
+        let i = 0
+        while (i < frames.length - 2 && frames[i + 1].key <= key) i += 1
+        const a = frames[i]
+        const b = frames[i + 1]
+        const t = (key - a.key) / (b.key - a.key)
+        return a.value * (1 - t) + b.value * t
+    }
+}

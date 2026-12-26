@@ -17,6 +17,7 @@ export class Game {
     worldContainer = new Container();
     constellationContainer = new Container();
     skyboxContainer = new Container();
+    worldUiContainer = new Container();
     uiContainer = new Container();
     constellation!: Constellation;
     stars = new Set<Star>();
@@ -45,7 +46,7 @@ export class Game {
             this.holdingStar = undefined;
         });
     }
-
+    
     mouse = new Vector();
     constMouse = new Vector();
     
@@ -58,6 +59,7 @@ export class Game {
         this.app.stage.addChild(this.worldContainer);
         this.worldContainer.addChild(this.skyboxContainer);
         this.worldContainer.addChild(this.constellationContainer);
+        this.worldContainer.addChild(this.worldUiContainer);
         this.worldContainer.addChild(this.uiContainer);
 
         this.levels = new Levels();
@@ -73,8 +75,10 @@ export class Game {
         this.gameTime += game.dt;
         this.animationFs += game.dt;
 
-        this.constellationContainer.position.x = this.app.screen.width / 2;
-        this.constellationContainer.position.y = this.app.screen.height / 2;
+        this.constellationContainer.x = this.app.screen.width / 2;
+        this.constellationContainer.y = this.app.screen.height / 2;
+        this.worldUiContainer.x = this.constellationContainer.x;
+        this.worldUiContainer.y = this.constellationContainer.y;
 
         for (const star of this.stars) {
             star.update();
@@ -85,5 +89,6 @@ export class Game {
         }
 
         this.levels.update();
+        this.score.update();
     }
 }

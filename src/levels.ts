@@ -4,11 +4,30 @@ import { game } from "./game";
 import hydrus from "./map/hydrus.json";
 import chameleon from "./map/chameleon.json";
 import crane from "./map/crane.json";
+import crux from "./map/crux.json";
 import giraffe from "./map/giraffe.json";
 //
 import campath from "./map/campath.json";
 import { Vector } from "./vector";
+import { createEasing } from "./util";
 
+
+const animateZoom = createEasing({
+    "0": 1,
+    "0.25": 0.5,
+    "0.5": 0.25,
+    "0.75": 0.5,
+    "1": 1
+});
+
+const animateTranslation = createEasing({
+    "0": 0,
+    "0.25": 0.05,
+    "0.5": 0.15,
+    "0.6": 0.6,
+    "0.8": 0.95,
+    "1": 1
+});
 
 export type CompletedLevelData = { name: string, score: number, snap: Sprite };
 
@@ -16,14 +35,13 @@ const levels = [
     hydrus,
     chameleon,
     crane,
+    crux,
     giraffe,
 ]
 
 enum AnimationPhase {
     idle = 0,
-    zoomout = 1,
-    slide = 2,
-    zoomin = 3,
+    animating = 1
 }
 
 export class Levels {
@@ -34,32 +52,31 @@ export class Levels {
 
     completedLevels = new Array<CompletedLevelData>();
 
-    animateSkybox = 0;
+    animationTicks = 0;
     animationPhase: AnimationPhase = AnimationPhase.idle;
     oldPos = new Vector();
 
-    update() {
-        this.animateSkybox += game.dt;
-        if (this.animationPhase == AnimationPhase.zoomout) {
-            this.completedLevels[this.completedLevels.length - 1].snap.scale.set(1 - this.animateSkybox / 3);
-            if (this.animateSkybox > 2) {
-                this.animationPhase = AnimationPhase.slide;
-                this.completedLevels[this.completedLevels.length - 1].snap.scale.set(1 - 2 / 3);
-                this.levelIndex++;
-                this.animateSkybox = 0;
-                this.oldPos.set(-game.skyboxContainer.x, -game.skyboxContainer.y);
-            }
-        } else if (this.animationPhase == AnimationPhase.slide) {
-            const limit = 3
-            const v = Vector.lerp(this.oldPos, campath[this.levelIndex], this.animateSkybox / limit);
-            game.skyboxContainer.position.set(-v.x, -v.y);
-            if (this.animateSkybox > limit) {
-                this.animationPhase = AnimationPhase.idle;
-                this.animateSkybox = 0;
-                this.spawnLevel();
+    cam = new Vector();
 
+    update() {
+        this.animationTicks += game.dt;
+        const limit = 2;
+
+        let t = this.animationTicks / limit;
+
+        if (this.animationPhase == AnimationPhase.animating) {
+            game.skyboxContainer.scale.set(animateZoom(t));
+            this.cam.set(Vector.lerp(campath[this.levelIndex-1], campath[this.levelIndex], animateTranslation(t)));
+            if (this.animationTicks > limit) {
+                this.animationPhase = AnimationPhase.idle;
+                this.animationTicks = 0;
+                game.skyboxContainer.scale.set(1);
+                this.spawnLevel();
             }
         }
+
+        game.skyboxContainer.x = (-this.cam.x) * game.skyboxContainer.scale.x + game.app.screen.width / 2;
+        game.skyboxContainer.y = (-this.cam.y) * game.skyboxContainer.scale.x + game.app.screen.height / 2;
     }
 
     spawnLevel() {
@@ -80,7 +97,9 @@ export class Levels {
         data.snap.anchor.set(0.5);
         this.completedLevels.push(data);
 
-        this.animationPhase = AnimationPhase.zoomout;
-        this.animateSkybox = 0;
+        this.animationPhase = AnimationPhase.animating;
+        this.animationTicks = 0;
+
+        this.levelIndex++;
     }
 }

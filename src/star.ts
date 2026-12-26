@@ -2,8 +2,8 @@ import { Container, Sprite } from "pixi.js";
 import { game, random } from "./game";
 import { asset } from "./util";
 import { Vector, Vectorlike } from "./vector";
-import { Slot } from "./constellation";
-import { Pulse } from "./pulse";
+import { NebulaType, Slot } from "./constellation";
+import { Emission, Pulse } from "./pulse";
 
 export enum StarType {
     one = "star1",
@@ -13,13 +13,14 @@ export enum StarType {
 }
 
 export type StarData = {
-    type: StarType
+    type: StarType,
+    repeater?: true
 } & Vectorlike
 
 export class Star {
-
     container = new Container();
     sprite: Sprite;
+    repeater: Sprite;
     slot?: Slot;
     velocity = new Vector();
 
@@ -49,6 +50,12 @@ export class Star {
             game.holdingStar = this;
         })
 
+        this.repeater = new Sprite(asset("repeater"));
+        this.repeater.visible = this.data.repeater ?? false;
+        this.repeater.anchor.set(0.5);
+        this.container.addChild(this.repeater);
+
+
         game.stars.add(this);
     }
 
@@ -58,9 +65,10 @@ export class Star {
         return game.app.screen.height - game.constellationContainer.y - 50;
     }
 
-
     update() {
         let pull = false;
+
+        const screenPosition = Vector.fromLike(this.container);
 
         if (this.slot) {
 
@@ -82,24 +90,31 @@ export class Star {
                     this.container.position.x += this.velocity.x;
                     this.container.position.y += this.velocity.y;
 
-                    if (this.container.x > game.app.screen.width / 2 || this.container.x < -game.app.screen.width / 2) {
+                    if (screenPosition.x > game.app.screen.width / 2 || screenPosition.x < -game.app.screen.width / 2) {
                         this.velocity.y *= 0.5;
                         this.velocity.x *= -1;
                         this.container.position.x += this.velocity.x;
                         this.velocity.x *= 0.5;
                     }
 
-                    if (this.container.y > this.floor || this.container.y < -game.app.screen.height) {
+                    if (screenPosition.y > this.floor || screenPosition.y < -game.app.screen.height) {
                         this.velocity.x *= 0.5;
                         this.velocity.y *= -1;
                         this.container.position.y += this.velocity.y;
                         this.velocity.y *= 0.5;
                     }
+
+                    if (screenPosition.x > game.app.screen.width / 2) this.container.position.x = game.app.screen.width / 2;
+                    if (screenPosition.x < -game.app.screen.width / 2) this.container.position.x = -game.app.screen.width / 2;
+                    if (screenPosition.y > this.floor) this.container.position.y = this.floor;
+                    if (screenPosition.y < -game.app.screen.height) this.container.position.y = -game.app.screen.height / 2;
+
                 }
             }
         }
 
 
+        this.repeater.rotation = game.animationFs * 10;
 
         const t = game.animationFs + this.offseti;
         if (pull) {
@@ -110,15 +125,76 @@ export class Star {
         }
     }
 
+    emotion?: NebulaType;
+    applyNebula(nebula: NebulaType) {
+        if (nebula == NebulaType.joy) {
+            this.emotion = NebulaType.joy;
+            this.sprite.tint = 0xffff99;
+        } else if (nebula == NebulaType.lonely) {
+            this.emotion = NebulaType.lonely;
+            this.sprite.tint = 0x99aaff;
+        } else if (nebula == NebulaType.hope) {
+            this.emotion = NebulaType.hope;
+            this.sprite.tint = 0xccddcc;
+        } else if (nebula == NebulaType.regret) {
+            this.emotion = NebulaType.regret;
+            this.sprite.tint = 0xff9999;
+        }
+    }
+
     release() {
         const slot = game.constellation.snapCheck(this);
+        const emisionSet = new Array<Emission>();
         if (slot) {
             this.slotInto(slot)
-            for (const near of slot.nears) {
-                if (!near.star) continue;
-                new Pulse(slot, near, scoreLookup[this.data.type].score);
+
+            if (this.emotion == NebulaType.joy) {
+                let joyBonus = 5;
+                for (const near of slot.nears) {
+                    if (near.star) continue;
+                    joyBonus = 0;
+                }
+
+                if (joyBonus > 0) game.score.add(joyBonus, { color: 0xffff99, name: "Joy", position: this });
+            }
+
+            if (this.emotion == NebulaType.lonely) {
+                let lonelyBonus = 5;
+                for (const near of slot.nears) {
+                    if (!near.star) continue;
+                    lonelyBonus = 0;
+                }
+                if (lonelyBonus > 0) game.score.add(lonelyBonus, { color: 0x99aaff, name: "Lonely", position: this });
+            }
+
+            if (this.emotion == NebulaType.hope) {
+                let hopeBonus = 0;
+                for (const near of slot.nears) {
+                    if (near.star) continue;
+                    hopeBonus += 2;
+                }
+                if (hopeBonus > 0) game.score.add(hopeBonus, { color: 0xccddcc, name: "Hope", position: this });
+            }
+
+            if (this.emotion != NebulaType.regret) {
+                for (const near of slot.nears) {
+                    if (!near.star) continue;
+                    new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet);
+                }
             }
         }
+    }
+
+    hit(pulse: Pulse) {
+        if (this.data.repeater) {
+            for (const near of this.slot!.nears) {
+                if (!near.star) continue;
+                if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
+                new Pulse(this.slot!, near, pulse.score, pulse.emissionSet);
+            }
+        }
+
+        game.constellation.check();
     }
 
     slotInto(slot: Slot) {

@@ -2,12 +2,20 @@ import { AlphaFilter, Container, DashLineShader, Graphics, Matrix, Rectangle, Re
 import { Vector, Vectorlike } from "./vector"
 import { game } from "./game";
 import { Star, StarData } from "./star";
+import { asset, createEasing } from "./util";
+
+export enum NebulaType {
+    joy = "joy",
+    regret = "regret",
+    lonely = "lonely",
+    hope = "hope",
+}
 
 export type ConstellationData = {
     name: string,
     score?: number,
-    nodes: Record<string, { x: number, y: number, type?: string }>,
-    edges: Array<{ start: string, end: string }>
+    nodes: Record<string, { x: number, y: number, type?: string, nebula?: NebulaType }>,
+    edges: Array<{ start: string, end: string }>,
 }
 
 export class Constellation {
@@ -68,6 +76,14 @@ export class Constellation {
                 star.slotInto(slot);
                 slot.natural = true;
             }
+
+            if (pos.nebula) {
+                const sprite = new Sprite(asset("nebula"));
+                sprite.position.set(slot.position.x, slot.position.y);
+                this.container.addChild(sprite);
+                sprite.anchor.set(0.5);
+                slot.nebula = pos.nebula;
+            }
         }
 
         for (const edge of data.edges) {
@@ -125,13 +141,18 @@ export class Constellation {
         }
     }
 
-    destroy(destroyNaturalStars = false) {
+    destroy(reset = false) {
         for (const key in this.slots) {
             const slot = this.slots[key];
             if (slot.star) {
-                if (slot.natural && destroyNaturalStars) {
+                if (slot.natural && reset) {
                     slot.star.destroy();
                 }
+
+                if (!reset && slot.nebula) {
+                    slot.star!.applyNebula(slot.nebula);
+                }
+
                 slot.star.slot = undefined;
                 slot.star = undefined;
             }
@@ -163,4 +184,5 @@ export class Slot {
     nears = new Set<Slot>();
     natural = false;
     star?: Star;
+    nebula?: NebulaType;
 }
