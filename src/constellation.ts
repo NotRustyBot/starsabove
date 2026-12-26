@@ -118,6 +118,7 @@ export class Constellation {
             if (this.data.score && this.data.score > game.score.score) {
                 this.destroy(true);
                 game.levels.spawnLevel();
+                game.score.reset();
             } else {
                 game.levels.endLevel();
             }
