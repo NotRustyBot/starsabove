@@ -1,23 +1,26 @@
-import { AlphaFilter, Container, DashLineShader, Graphics, Rectangle, SmoothGraphics } from "pixi.js"
+import { AlphaFilter, Container, DashLineShader, Graphics, Matrix, Rectangle, RenderTexture, SmoothGraphics, Sprite } from "pixi.js"
 import { Vector, Vectorlike } from "./vector"
 import { game } from "./game";
 import { Star, StarData } from "./star";
 
 export type ConstellationData = {
-    name: String,
+    name: string,
+    score?: number,
     nodes: Record<string, { x: number, y: number, type?: string }>,
     edges: Array<{ start: string, end: string }>
 }
 
 export class Constellation {
+
     container = new Container();
     graphics = new SmoothGraphics();
     box = new Rectangle();
 
     slots: Record<string, Slot> = {};
 
-
+    data: ConstellationData;
     constructor(data: ConstellationData) {
+        this.data = data;
         game.constellationContainer.addChild(this.container);
         this.container.addChild(this.graphics);
 
@@ -33,16 +36,26 @@ export class Constellation {
         const w = game.app.screen.width / 3 * 2;
         const h = game.app.screen.height / 3 * 2;
 
-        const ratio = Math.max(xSpread / w, ySpread / h);
 
+        const maxCap = Math.max(xSpread / w, ySpread / h) || 1;
+        const temp = new Vector();
 
-        let xOffset = Math.sign(maxX - minX) * (Math.abs(Math.abs(maxX) - Math.abs(minX))) / 2;
-        let yOffset = Math.sign(maxY - minY) * (Math.abs(Math.abs(maxY) - Math.abs(minY))) / 2;
+        const shortest = data.edges.reduce((p, c) =>
+            temp.set(data.nodes[p.end]).distanceSquared(data.nodes[p.start]) <
+                temp.set(data.nodes[c.end]).distanceSquared(data.nodes[c.start]) ?
+                p : c
+        );
+
+        const minCap = temp.set(data.nodes[shortest.end]).distance(data.nodes[shortest.start]) / 200;
+
+        const ratio = Math.max(maxCap, minCap);
+        const centerX = (minX + maxX) / 2;
+        const centerY = (minY + maxY) / 2;
 
         for (const node in data.nodes) {
             const pos = data.nodes[node];
-            pos.x = (pos.x - xOffset) / ratio;
-            pos.y = (pos.y - yOffset) / ratio;
+            pos.x = (pos.x - centerX) / ratio;
+            pos.y = (pos.y - centerY) / ratio;
             this.graphics.circle(pos.x, pos.y, 5);
             this.graphics.fill({ color: 0xffffff });
 
@@ -50,9 +63,10 @@ export class Constellation {
             slot.position.set(pos);
             this.slots[node] = slot;
 
-            if(pos.type){
+            if (pos.type) {
                 const star = new Star(pos as StarData)
                 star.slotInto(slot);
+                slot.natural = true;
             }
         }
 
@@ -70,13 +84,6 @@ export class Constellation {
         }
 
         this.graphics.filters = [new AlphaFilter({ alpha: 0.25 })];
-        this.graphics.rect(
-            -w / 2,
-            -h / 2,
-            w,
-            h
-        );
-        this.graphics.stroke(0xffaa00);
     }
 
     snapCheck(star: Star) {
@@ -95,10 +102,64 @@ export class Constellation {
 
         if (nearestDist < 50) return nearest;
     }
+
+
+    check() {
+        let done = true;
+        for (const key in this.slots) {
+            const slot = this.slots[key];
+            if (!slot.star) {
+                done = false;
+                break;
+            }
+        }
+
+        if (done && game.pulses.size == 0) {
+            if (this.data.score && this.data.score > game.score.score) {
+                this.destroy(true);
+                game.levels.spawnLevel();
+            } else {
+                game.levels.endLevel();
+            }
+        }
+    }
+
+    destroy(destroyNaturalStars = false) {
+        for (const key in this.slots) {
+            const slot = this.slots[key];
+            if (slot.star) {
+                if (slot.natural && destroyNaturalStars) {
+                    slot.star.destroy();
+                }
+                slot.star.slot = undefined;
+                slot.star = undefined;
+            }
+            slot.nears.clear();
+        }
+
+        this.graphics.clear();
+        this.container.destroy();
+    }
+
+    snapAndClear() {
+        const rendertexture = RenderTexture.create({ width: this.graphics.width, height: this.graphics.height });
+        const transform = new Matrix().translate(this.graphics.width / 2, this.graphics.height / 2);
+        this.graphics.filters = [];
+        game.app.renderer.render({
+            target: rendertexture,
+            container: this.graphics,
+            transform
+        });
+
+        this.destroy();
+
+        return rendertexture;
+    }
 }
 
 export class Slot {
     position = new Vector();
     nears = new Set<Slot>();
+    natural = false;
     star?: Star;
 }

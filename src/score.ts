@@ -3,6 +3,7 @@ import { game } from "./game";
 import { Vectorlike } from "./vector";
 
 export class Score {
+
     container = new Container();
     text: Text;
     score = 0;
@@ -15,5 +16,9 @@ export class Score {
     add(score: number, position: Vectorlike) {
         this.score += score;
         this.text.text = this.score;
+    }
+
+    reset() {
+        this.score = 0;
     }
 }

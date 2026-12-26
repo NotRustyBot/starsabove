@@ -30,6 +30,7 @@ export class Pulse {
         if (lerp > 1) {
             game.score?.add(this.score, this.sprite);
             this.destroy();
+            game.constellation.check();
         }
     }
 

@@ -17,6 +17,7 @@ export type StarData = {
 } & Vectorlike
 
 export class Star {
+
     container = new Container();
     sprite: Sprite;
     slot?: Slot;
@@ -114,7 +115,7 @@ export class Star {
         if (slot) {
             this.slotInto(slot)
             for (const near of slot.nears) {
-                if(!near.star) continue;
+                if (!near.star) continue;
                 new Pulse(slot, near, scoreLookup[this.data.type].score);
             }
         }
@@ -124,6 +125,12 @@ export class Star {
         slot.star = this;
         this.slot = slot;
         this.container.position.set(slot.position.x, slot.position.y);
+    }
+
+
+    destroy() {
+        game.stars.delete(this);
+        this.container.destroy();
     }
 }
 

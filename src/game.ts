@@ -1,21 +1,22 @@
 import { Container, type Application } from "pixi.js";
 import { Random } from "random";
 import { Star, StarType } from "./star";
-export const random = new Random();
-import crane from "./map/crane.json";
 import { Vector, Vectorlike } from "./vector";
 import { Constellation, ConstellationData } from "./constellation";
 import { Pulse } from "./pulse";
 import { Score } from "./score";
+import { Levels } from "./levels";
 
 
 
+export const random = new Random();
 export let game: Game;
 
 export class Game {
     app: Application;
     worldContainer = new Container();
     constellationContainer = new Container();
+    skyboxContainer = new Container();
     uiContainer = new Container();
     constellation!: Constellation;
     stars = new Set<Star>();
@@ -49,21 +50,21 @@ export class Game {
     constMouse = new Vector();
     
     holdingStar?: Star;
-    score?: Score;
+    score!: Score;
+    levels!: Levels;
 
     init() {
         this.score = new Score();
         this.app.stage.addChild(this.worldContainer);
+        this.worldContainer.addChild(this.skyboxContainer);
         this.worldContainer.addChild(this.constellationContainer);
         this.worldContainer.addChild(this.uiContainer);
 
-        this.constellation = new Constellation(crane as unknown as ConstellationData);
+        this.levels = new Levels();
 
         new Star({x: -100, y: -100, type: StarType.one});
         new Star({x: -50, y: 50, type: StarType.one});
         new Star({x: 0, y: -50, type: StarType.four});
-        new Star({x: 50, y: 0, type: StarType.six});
-        new Star({x: 100, y: 100, type: StarType.four});
     }
 
 
@@ -82,5 +83,7 @@ export class Game {
         for (const pulse of this.pulses) {
             pulse.update();
         }
+
+        this.levels.update();
     }
 }
