@@ -15,6 +15,7 @@ export enum StarType {
 export type StarData = {
     type: StarType,
     repeater?: true,
+    twin?: true,
     base?: "explorers" | "pirates"
 } & Vectorlike
 
@@ -29,7 +30,8 @@ export class Star {
     sprite: Sprite;
     repeater: Sprite;
     flag: Sprite;
-    base: Sprite;
+    base?: Sprite;
+    twin?: Sprite;
     slot?: Slot;
     velocity = new Vector();
     combatStatus = CombatStatus.free;
@@ -66,13 +68,15 @@ export class Star {
         this.repeater.anchor.set(0.5);
         this.container.addChild(this.repeater);
 
-        this.base = new Sprite(asset("base"));
-        this.base.visible = this.data.base ? true : false;
-        this.base.anchor.set(0.5);
-        this.base.y = -30;
-        this.container.addChild(this.base);
+
 
         if (this.data.base) {
+            this.base = new Sprite(asset("base"));
+            this.base.visible = this.data.base ? true : false;
+            this.base.anchor.set(0.5);
+            this.base.y = -30;
+            this.container.addChild(this.base);
+
             if (this.data.base == "explorers") {
                 this.base.tint = 0x9999ff;
                 this.combatStatus = CombatStatus.explo;
@@ -87,6 +91,12 @@ export class Star {
         this.flag.anchor.set(0.5);
         this.flag.y = -30;
         this.container.addChild(this.flag);
+
+        if (this.data.twin) {
+            this.twin = new Sprite(asset("twin"));
+            this.twin.anchor.set(0.5);
+            this.container.addChild(this.twin);
+        }
 
 
         game.stars.add(this);
@@ -199,7 +209,7 @@ export class Star {
                     joyBonus = 0;
                 }
 
-                if (joyBonus > 0) game.score.add(joyBonus, { color: 0xffff99, name: "Joy", position: this });
+                if (joyBonus > 0) game.UI.add(joyBonus, { color: 0xffff99, name: "Joy", position: this });
             }
 
             if (this.emotion == NebulaType.lonely) {
@@ -208,7 +218,7 @@ export class Star {
                     if (!near.star) continue;
                     lonelyBonus = 0;
                 }
-                if (lonelyBonus > 0) game.score.add(lonelyBonus, { color: 0x99aaff, name: "Lonely", position: this });
+                if (lonelyBonus > 0) game.UI.add(lonelyBonus, { color: 0x99aaff, name: "Lonely", position: this });
             }
 
             if (this.emotion == NebulaType.hope) {
@@ -217,7 +227,7 @@ export class Star {
                     if (near.star) continue;
                     hopeBonus += 2;
                 }
-                if (hopeBonus > 0) game.score.add(hopeBonus, { color: 0xccddcc, name: "Hope", position: this });
+                if (hopeBonus > 0) game.UI.add(hopeBonus, { color: 0xccddcc, name: "Hope", position: this });
             }
 
             if (this.emotion != NebulaType.regret) {
@@ -226,7 +236,7 @@ export class Star {
                     new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet);
                 }
             } else {
-                game.score.add(5, { color: 0xff9999, name: "Regret", position: this });
+                game.UI.add(5, { color: 0xff9999, name: "Regret", position: this });
             }
 
 
@@ -270,7 +280,7 @@ export class Star {
                 }
             }
 
-            game.score.setCombat(totalExploPower, totalPiratePower);
+            game.UI.setCombat(totalExploPower, totalPiratePower);
         }
     }
 
@@ -292,6 +302,20 @@ export class Star {
                 if (!near.star) continue;
                 if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
                 new Pulse(this.slot!, near, pulse.score, pulse.emissionSet);
+            }
+        }
+
+        if (this.data.twin) {
+            for (const star of game.stars) {
+                if (!star.slot) continue;
+                if (star == this) continue;
+                if (!star.data.twin) continue;
+
+                for (const near of star.slot!.nears) {
+                    if (!near.star) continue;
+                    if (pulse.emissionSet.some((e) => e(star.slot!, near))) continue;
+                    new Pulse(star.slot, near, pulse.score, pulse.emissionSet);
+                }
             }
         }
 

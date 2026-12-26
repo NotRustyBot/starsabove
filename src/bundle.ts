@@ -17,12 +17,20 @@ const bundle = {
       src: "./img/nebula.png"
     },
     {
+      alias: "next",
+      src: "./img/next.png"
+    },
+    {
       alias: "pulse",
       src: "./img/pulse.png"
     },
     {
       alias: "repeater",
       src: "./img/repeater.png"
+    },
+    {
+      alias: "retry",
+      src: "./img/retry.png"
     },
     {
       alias: "star1",
@@ -39,6 +47,10 @@ const bundle = {
     {
       alias: "star4",
       src: "./img/star4.png"
+    },
+    {
+      alias: "twin",
+      src: "./img/twin.png"
     }
   ]
 } as const;

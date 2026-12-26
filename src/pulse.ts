@@ -32,7 +32,7 @@ export class Pulse {
         this.sprite.alpha = 1 - lerp;
         this.sprite.scale.set(this.life * 0.3 + 0.1, this.life);
         if (lerp > 1) {
-            game.score?.add(this.score, { position: this.to.position });
+            game.UI?.add(this.score, { position: this.to.position });
             this.destroy();
             this.to.star!.hit(this);
         }

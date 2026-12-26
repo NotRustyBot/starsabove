@@ -4,7 +4,7 @@ import { Star, StarType } from "./star";
 import { Vector, Vectorlike } from "./vector";
 import { Constellation, ConstellationData } from "./constellation";
 import { Pulse } from "./pulse";
-import { Score } from "./score";
+import { UI } from "./UI";
 import { Levels } from "./levels";
 
 
@@ -51,11 +51,11 @@ export class Game {
     constMouse = new Vector();
 
     holdingStar?: Star;
-    score!: Score;
+    UI!: UI;
     levels!: Levels;
 
     init() {
-        this.score = new Score();
+        this.UI = new UI();
         this.app.stage.addChild(this.worldContainer);
         this.worldContainer.addChild(this.skyboxContainer);
         this.worldContainer.addChild(this.constellationContainer);
@@ -94,6 +94,6 @@ export class Game {
         }
 
         this.levels.update();
-        this.score.update();
+        this.UI.update();
     }
 }

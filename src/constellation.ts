@@ -29,6 +29,7 @@ export class Constellation {
     data: ConstellationData;
     constructor(data: ConstellationData) {
         this.data = data;
+        game.UI.showLevelName(data.name);
         game.constellationContainer.addChild(this.container);
         this.container.addChild(this.graphics);
 
@@ -103,6 +104,7 @@ export class Constellation {
     }
 
     snapCheck(star: Star) {
+        if(game.pulses.size > 0) return undefined;
         let nearest: Slot | undefined = undefined;
         let nearestDist = Infinity;
         for (const key in this.slots) {
@@ -131,10 +133,10 @@ export class Constellation {
         }
 
         if (done && game.pulses.size == 0) {
-            if (this.data.score && this.data.score > game.score.score) {
+            if (this.data.score && this.data.score > game.UI.score) {
                 this.destroy(true);
                 game.levels.spawnLevel();
-                game.score.reset();
+                game.UI.reset();
             } else {
                 game.levels.endLevel();
             }

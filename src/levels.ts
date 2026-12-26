@@ -9,6 +9,7 @@ import giraffe from "./map/giraffe.json";
 import sails from "./map/sails.json";
 import eagle from "./map/eagle.json";
 import monster from "./map/monster.json";
+import gemini from "./map/gemini.json";
 //
 import campath from "./map/campath.json";
 import { Vector } from "./vector";
@@ -42,7 +43,8 @@ const levels = [
     giraffe,
     sails,
     eagle,
-    monster
+    monster,
+    gemini
 ]
 
 enum AnimationPhase {
@@ -86,26 +88,40 @@ export class Levels {
     }
 
     spawnLevel() {
+        game.UI.reset();
         game.constellation = new Constellation(levels[this.levelIndex] as unknown as ConstellationData);
     }
 
     endLevel() {
+        this.levelDone = true;
+    }
+
+    levelDone = false;
+
+    confirmEndLevel() {
         const data: CompletedLevelData = {
-            score: game.score?.score ?? 0,
+            score: game.UI?.score ?? 0,
             name: game.constellation.data.name,
             snap: new Sprite(game.constellation.snapAndClear())
         }
-
-        game.score.reset();
 
         game.skyboxContainer.addChild(data.snap);
         data.snap.position.set(-game.skyboxContainer.x + game.app.screen.width / 2, -game.skyboxContainer.y + game.app.screen.height / 2)
         data.snap.anchor.set(0.5);
         this.completedLevels.push(data);
 
+        this.levelDone = false;
         this.animationPhase = AnimationPhase.animating;
         this.animationTicks = 0;
 
         this.levelIndex++;
     }
+
+
+    retry() {
+        game.constellation.destroy(true);
+        game.levels.spawnLevel();
+        game.UI.reset();
+    }
+
 }

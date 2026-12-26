@@ -1,8 +1,9 @@
-import { Container, Text } from "pixi.js";
+import { Container, Sprite, Text } from "pixi.js";
 import { game } from "./game";
 import { Vectorlike } from "./vector";
+import { asset } from "./util";
 
-export class Score {
+export class UI {
 
     particles = new Array<ScoreParticle>();
     container = new Container();
@@ -10,8 +11,39 @@ export class Score {
     exploCombatText: Text;
     pirateCombatText: Text;
     score = 0;
+    retry: Sprite;
+    next: Sprite;
+
+    levelName: Text;
 
     constructor() {
+        this.retry = new Sprite(asset("retry"));
+        this.next = new Sprite(asset("next"));
+        game.uiContainer.addChild(this.retry);
+        game.uiContainer.addChild(this.next);
+        this.retry.interactive = true;
+        this.next.interactive = true;
+
+        this.retry.y = game.app.screen.height - this.retry.height;
+
+        this.next.y = game.app.screen.height - this.next.height;
+        this.next.x = game.app.screen.width - this.next.width;
+
+        this.retry.addEventListener("click", () => {
+            game.levels.retry();
+        });
+
+        this.next.addEventListener("click", () => {
+            if (game.levels.levelDone) {
+                game.levels.confirmEndLevel();
+            }
+        });
+
+
+        this.levelName = new Text({ text: "0", style: { fill: 0xffffff } });
+        this.container.addChild(this.levelName);
+        game.uiContainer.addChild(this.levelName);
+
         this.scoreText = new Text({ text: "0", style: { fill: 0xffffff } });
         this.container.addChild(this.scoreText);
         game.uiContainer.addChild(this.scoreText);
@@ -72,7 +104,18 @@ export class Score {
     }
 
 
+    showLevelName(text: string) {
+        this.levelName.text = text;
+        this.levelName.visible = true;
+    }
+
+    hideLevelName() {
+        this.levelName.visible = false;
+    }
+
     update() {
+        this.levelName.position.set(game.app.screen.width / 2, 0);
+
         for (const particle of this.particles) {
             if (particle.age < 2) {
                 particle.age += game.dt;
