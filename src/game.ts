@@ -2,8 +2,10 @@ import { Container, type Application } from "pixi.js";
 import { Random } from "random";
 import { Star } from "./star";
 export const random = new Random();
-import hydrus from "./map/hydrus.json"
-import { Vectorlike } from "./vector";
+import crane from "./map/crane.json";
+import { Vector, Vectorlike } from "./vector";
+import { Constellation, ConstellationData } from "./constellation";
+import { Pulse } from "./pulse";
 
 
 
@@ -13,7 +15,9 @@ export class Game {
     app: Application;
     worldContainer = new Container();
     constellationContainer = new Container();
-    stars = new Set<Star>()
+    costellation!: Constellation;
+    stars = new Set<Star>();
+    pulses = new Set<Pulse>();
 
     public get dt(): number {
         return this.app.ticker.deltaMS / 1000;
@@ -28,15 +32,26 @@ export class Game {
             this.update();
         });
 
+        document.addEventListener("mousemove", (e) => {
+            this.mouse.set(e);
+        });
+
+        setInterval(() => {
+            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][0]);
+            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][1]);
+            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][2]);
+        }, 1000);
     }
+
+    mouse = new Vector();
 
     init() {
         this.app.stage.addChild(this.worldContainer);
         this.worldContainer.addChild(this.constellationContainer);
-        for (const label in hydrus.nodes) {
-            const star = hydrus.nodes[label as keyof typeof hydrus.nodes] as Vectorlike;
-            this.stars.add(new Star(star))
-        }
+
+        this.costellation = new Constellation(crane as unknown as ConstellationData);
+
+        this.stars.add(new Star(new Vector()));
     }
 
 
@@ -45,11 +60,16 @@ export class Game {
         this.gameTime += game.dt;
         this.animationFs += game.dt;
 
-        this.constellationContainer.position.x = this.app.screen.width/2;
-        this.constellationContainer.position.y = this.app.screen.height/2;
+        this.constellationContainer.position.x = this.app.screen.width / 2;
+        this.constellationContainer.position.y = this.app.screen.height / 2;
 
         for (const star of this.stars) {
             star.update();
+            star.container.position.set(this.mouse.x - this.constellationContainer.position.x, this.mouse.y - this.constellationContainer.position.y);
+        }
+
+        for (const pulse of this.pulses) {
+            pulse.update();
         }
     }
 }

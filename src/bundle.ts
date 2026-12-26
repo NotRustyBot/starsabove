@@ -5,6 +5,10 @@ const bundle = {
   name: "bundle",
   assets: [
     {
+      alias: "pulse",
+      src: "./img/pulse.png"
+    },
+    {
       alias: "star1",
       src: "./img/star1.png"
     },

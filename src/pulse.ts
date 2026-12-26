@@ -1,0 +1,39 @@
+import { Sprite } from "pixi.js";
+import { asset } from "./util";
+import { game } from "./game";
+import { Slot } from "./constellation";
+import { Vector } from "./vector";
+
+export class Pulse {
+    sprite: Sprite;
+
+    constructor(public from: Slot, public to: Slot) {
+        this.sprite = new Sprite(asset("pulse"));
+        game.constellationContainer.addChild(this.sprite);
+        this.sprite.anchor.set(0.5);
+        game.pulses.add(this);
+
+        this.sprite.rotation = this.to.position.diff(this.from.position).toAngle();
+        this.distance = from.position.distance(to.position);
+    }
+
+    distance = 0;
+    life = 0;
+
+    update() {
+        this.life += game.dt;
+        const lerp = this.life / this.distance * 100;
+        const v = Vector.lerp(this.from.position, this.to.position, lerp);
+        this.sprite.position.set(v.x, v.y);
+        this.sprite.alpha = 1 - lerp;
+        this.sprite.scale.set(this.life * 0.3 + 0.1, this.life);
+        if (lerp > 1) {
+            this.destroy();
+        }
+    }
+
+    destroy() {
+        this.sprite.destroy();
+        game.pulses.delete(this);
+    }
+}

@@ -8,7 +8,7 @@ import { Howl } from "howler"
 
 async function main() {
     const app = new Application();
-    await app.init({ background: '#000', resizeTo: window });
+    await app.init({ background: '#000', resizeTo: window, antialias: true });
     Assets.init({ manifest: { bundles: [bundle as any] } });
 
     bundle_sound.assets.forEach((asset) => {
