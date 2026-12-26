@@ -1,11 +1,12 @@
 import { Container, type Application } from "pixi.js";
 import { Random } from "random";
-import { Star } from "./star";
+import { Star, StarType } from "./star";
 export const random = new Random();
 import crane from "./map/crane.json";
 import { Vector, Vectorlike } from "./vector";
 import { Constellation, ConstellationData } from "./constellation";
 import { Pulse } from "./pulse";
+import { Score } from "./score";
 
 
 
@@ -15,7 +16,8 @@ export class Game {
     app: Application;
     worldContainer = new Container();
     constellationContainer = new Container();
-    costellation!: Constellation;
+    uiContainer = new Container();
+    constellation!: Constellation;
     stars = new Set<Star>();
     pulses = new Set<Pulse>();
 
@@ -34,24 +36,34 @@ export class Game {
 
         document.addEventListener("mousemove", (e) => {
             this.mouse.set(e);
+            this.constMouse.set(this.mouse).sub(this.constellationContainer);
         });
 
-        setInterval(() => {
-            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][0]);
-            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][1]);
-            new Pulse(this.costellation.slots[2], [...this.costellation.slots[2].nears][2]);
-        }, 1000);
+        document.addEventListener("mouseup", (e) => {
+            this.holdingStar?.release();
+            this.holdingStar = undefined;
+        });
     }
 
     mouse = new Vector();
+    constMouse = new Vector();
+    
+    holdingStar?: Star;
+    score?: Score;
 
     init() {
+        this.score = new Score();
         this.app.stage.addChild(this.worldContainer);
         this.worldContainer.addChild(this.constellationContainer);
+        this.worldContainer.addChild(this.uiContainer);
 
-        this.costellation = new Constellation(crane as unknown as ConstellationData);
+        this.constellation = new Constellation(crane as unknown as ConstellationData);
 
-        this.stars.add(new Star(new Vector()));
+        new Star({x: -100, y: -100, type: StarType.one});
+        new Star({x: -50, y: 50, type: StarType.one});
+        new Star({x: 0, y: -50, type: StarType.four});
+        new Star({x: 50, y: 0, type: StarType.six});
+        new Star({x: 100, y: 100, type: StarType.four});
     }
 
 
@@ -65,7 +77,6 @@ export class Game {
 
         for (const star of this.stars) {
             star.update();
-            star.container.position.set(this.mouse.x - this.constellationContainer.position.x, this.mouse.y - this.constellationContainer.position.y);
         }
 
         for (const pulse of this.pulses) {

@@ -7,7 +7,7 @@ import { Vector } from "./vector";
 export class Pulse {
     sprite: Sprite;
 
-    constructor(public from: Slot, public to: Slot) {
+    constructor(public from: Slot, public to: Slot, public score: number) {
         this.sprite = new Sprite(asset("pulse"));
         game.constellationContainer.addChild(this.sprite);
         this.sprite.anchor.set(0.5);
@@ -28,6 +28,7 @@ export class Pulse {
         this.sprite.alpha = 1 - lerp;
         this.sprite.scale.set(this.life * 0.3 + 0.1, this.life);
         if (lerp > 1) {
+            game.score?.add(this.score, this.sprite);
             this.destroy();
         }
     }

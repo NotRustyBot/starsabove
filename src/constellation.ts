@@ -1,10 +1,11 @@
 import { AlphaFilter, Container, DashLineShader, Graphics, Rectangle, SmoothGraphics } from "pixi.js"
 import { Vector, Vectorlike } from "./vector"
 import { game } from "./game";
+import { Star, StarData } from "./star";
 
 export type ConstellationData = {
     name: String,
-    nodes: Record<string, Vectorlike>,
+    nodes: Record<string, { x: number, y: number, type?: string }>,
     edges: Array<{ start: string, end: string }>
 }
 
@@ -48,6 +49,11 @@ export class Constellation {
             const slot = new Slot();
             slot.position.set(pos);
             this.slots[node] = slot;
+
+            if(pos.type){
+                const star = new Star(pos as StarData)
+                star.slotInto(slot);
+            }
         }
 
         for (const edge of data.edges) {
@@ -72,9 +78,27 @@ export class Constellation {
         );
         this.graphics.stroke(0xffaa00);
     }
+
+    snapCheck(star: Star) {
+        let nearest: Slot | undefined = undefined;
+        let nearestDist = Infinity;
+        for (const key in this.slots) {
+            const slot = this.slots[key];
+            if (slot.star) continue;
+
+            const dist = slot.position.distance(star);
+            if (dist < nearestDist) {
+                nearestDist = dist;
+                nearest = slot;
+            }
+        }
+
+        if (nearestDist < 50) return nearest;
+    }
 }
 
 export class Slot {
     position = new Vector();
     nears = new Set<Slot>();
+    star?: Star;
 }
