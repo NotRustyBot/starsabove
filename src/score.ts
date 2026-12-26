@@ -3,15 +3,31 @@ import { game } from "./game";
 import { Vectorlike } from "./vector";
 
 export class Score {
+
     particles = new Array<ScoreParticle>();
     container = new Container();
-    text: Text;
+    scoreText: Text;
+    exploCombatText: Text;
+    pirateCombatText: Text;
     score = 0;
 
     constructor() {
-        this.text = new Text({ text: "0", style: { fill: 0xffffff } });
-        this.container.addChild(this.text);
-        game.uiContainer.addChild(this.text);
+        this.scoreText = new Text({ text: "0", style: { fill: 0xffffff } });
+        this.container.addChild(this.scoreText);
+        game.uiContainer.addChild(this.scoreText);
+
+        this.exploCombatText = new Text({ text: "0", style: { fill: 0x9999ff } });
+        this.container.addChild(this.exploCombatText);
+        game.uiContainer.addChild(this.exploCombatText);
+        this.exploCombatText.y = 100;
+
+        this.pirateCombatText = new Text({ text: "0", style: { fill: 0xffaa00 } });
+        this.container.addChild(this.pirateCombatText);
+        game.uiContainer.addChild(this.pirateCombatText);
+        this.pirateCombatText.y = 100;
+        this.pirateCombatText.x = 100;
+
+
 
 
         for (let index = 0; index < 10; index++) {
@@ -35,7 +51,7 @@ export class Score {
         position?: Vectorlike
     }) {
         this.score += score;
-        this.text.text = this.score;
+        this.scoreText.text = this.score;
 
         if (sourceInfo && sourceInfo.position) {
             const particle = this.emitText();
@@ -71,9 +87,14 @@ export class Score {
         }
     }
 
+    setCombat(totalExploPower: number, totalPiratePower: number) {
+        this.exploCombatText.text = totalExploPower;
+        this.pirateCombatText.text = totalPiratePower;
+    }
+
     reset() {
         this.score = 0;
-        this.text.text = this.score;
+        this.scoreText.text = this.score;
     }
 }
 

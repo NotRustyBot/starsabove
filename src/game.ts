@@ -46,10 +46,10 @@ export class Game {
             this.holdingStar = undefined;
         });
     }
-    
+
     mouse = new Vector();
     constMouse = new Vector();
-    
+
     holdingStar?: Star;
     score!: Score;
     levels!: Levels;
@@ -64,9 +64,14 @@ export class Game {
 
         this.levels = new Levels();
 
-        new Star({x: -100, y: -100, type: StarType.one});
-        new Star({x: -50, y: 50, type: StarType.one});
-        new Star({x: 0, y: -50, type: StarType.four});
+        new Star({ x: -100, y: -100, type: StarType.one });
+        new Star({ x: -50, y: 50, type: StarType.one });
+        new Star({ x: 0, y: -50, type: StarType.four });
+
+
+        for (let index = 0; index < 0; index++) {
+            new Star({ x: -50, y: 50, type: StarType.one });
+        }
     }
 
 

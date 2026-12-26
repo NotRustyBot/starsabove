@@ -14,15 +14,26 @@ export enum StarType {
 
 export type StarData = {
     type: StarType,
-    repeater?: true
+    repeater?: true,
+    base?: "explorers" | "pirates"
 } & Vectorlike
+
+export enum CombatStatus {
+    free,
+    explo,
+    pirat
+}
 
 export class Star {
     container = new Container();
     sprite: Sprite;
     repeater: Sprite;
+    flag: Sprite;
+    base: Sprite;
     slot?: Slot;
     velocity = new Vector();
+    combatStatus = CombatStatus.free;
+
 
     get x() {
         return this.container.x;
@@ -54,6 +65,28 @@ export class Star {
         this.repeater.visible = this.data.repeater ?? false;
         this.repeater.anchor.set(0.5);
         this.container.addChild(this.repeater);
+
+        this.base = new Sprite(asset("base"));
+        this.base.visible = this.data.base ? true : false;
+        this.base.anchor.set(0.5);
+        this.base.y = -30;
+        this.container.addChild(this.base);
+
+        if (this.data.base) {
+            if (this.data.base == "explorers") {
+                this.base.tint = 0x9999ff;
+                this.combatStatus = CombatStatus.explo;
+            } else {
+                this.base.tint = 0xffaa00;
+                this.combatStatus = CombatStatus.pirat;
+            }
+        }
+
+        this.flag = new Sprite(asset("flag"));
+        this.flag.visible = false;
+        this.flag.anchor.set(0.5);
+        this.flag.y = -30;
+        this.container.addChild(this.flag);
 
 
         game.stars.add(this);
@@ -89,6 +122,17 @@ export class Star {
 
                     this.container.position.x += this.velocity.x;
                     this.container.position.y += this.velocity.y;
+
+                    for (const star of game.stars) {
+                        if (star == this) continue;
+                        if (Vector.instance.set(star).distanceSquared(this) < 50 ** 2) {
+                            const diff = Vector.instance.set(this).diff(star);
+                            diff.sub(diff.clone().normalize(50));
+                            this.container.x -= diff.x;
+                            this.container.y -= diff.y;
+                            this.velocity.sub(diff);
+                        }
+                    }
 
                     if (screenPosition.x > game.app.screen.width / 2 || screenPosition.x < -game.app.screen.width / 2) {
                         this.velocity.y *= 0.5;
@@ -181,7 +225,64 @@ export class Star {
                     if (!near.star) continue;
                     new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet);
                 }
+            } else {
+                game.score.add(5, { color: 0xff9999, name: "Regret", position: this });
             }
+
+
+            // combat
+            let action = true;
+            while (action) {
+                action = false;
+                for (const star of game.stars) {
+                    if (!star.slot) continue;
+                    if (star.combatStatus != CombatStatus.free) continue;
+                    let exploPower = 0;
+                    let piratePower = 0;
+                    for (const near of star.slot.nears) {
+                        if (!near.star) continue;
+                        if (near.star.combatStatus == CombatStatus.explo) exploPower += scoreLookup[near.star.data.type].score;
+                        if (near.star.combatStatus == CombatStatus.pirat) piratePower += scoreLookup[near.star.data.type].score;
+                    }
+
+                    if (exploPower > piratePower) {
+                        star.combatStatus = CombatStatus.explo;
+                        action = true;
+                        star.updateFlag();
+                    } else if (piratePower > 0) {
+                        star.combatStatus = CombatStatus.pirat;
+                        action = true;
+                        star.updateFlag();
+                    }
+                }
+            }
+
+
+            let totalExploPower = 0;
+            let totalPiratePower = 0;
+            for (const star of game.stars) {
+                if (!star.slot) continue;
+                if (star.combatStatus == CombatStatus.free) continue;
+                if (star.combatStatus == CombatStatus.pirat) {
+                    totalPiratePower += scoreLookup[star.data.type].score;
+                } else {
+                    totalExploPower += scoreLookup[star.data.type].score;
+                }
+            }
+
+            game.score.setCombat(totalExploPower, totalPiratePower);
+        }
+    }
+
+    updateFlag() {
+        if (this.combatStatus == CombatStatus.free || this.data.base) {
+            this.flag.visible = false;
+        } else if (this.combatStatus == CombatStatus.explo) {
+            this.flag.visible = true;
+            this.flag.tint = 0x9999ff;
+        } else {
+            this.flag.visible = true;
+            this.flag.tint = 0xffaa00;
         }
     }
 

@@ -1,6 +1,7 @@
 export type Vectorlike = { x: number; y: number };
 
 export class Vector {
+    static instance = new Vector();
     x: number;
     y: number;
     constructor(x: number = 0, y: number = 0) {

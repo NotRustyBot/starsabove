@@ -1,7 +1,7 @@
 import { AlphaFilter, Container, DashLineShader, Graphics, Matrix, Rectangle, RenderTexture, SmoothGraphics, Sprite } from "pixi.js"
 import { Vector, Vectorlike } from "./vector"
 import { game } from "./game";
-import { Star, StarData } from "./star";
+import { CombatStatus, Star, StarData } from "./star";
 import { asset, createEasing } from "./util";
 
 export enum NebulaType {
@@ -145,6 +145,13 @@ export class Constellation {
         for (const key in this.slots) {
             const slot = this.slots[key];
             if (slot.star) {
+
+                if(!slot.star.data.base) {
+                    slot.star.combatStatus = CombatStatus.free;
+                }
+
+                slot.star.updateFlag();
+
                 if (slot.natural && reset) {
                     slot.star.destroy();
                 }

@@ -6,6 +6,9 @@ import chameleon from "./map/chameleon.json";
 import crane from "./map/crane.json";
 import crux from "./map/crux.json";
 import giraffe from "./map/giraffe.json";
+import sails from "./map/sails.json";
+import eagle from "./map/eagle.json";
+import monster from "./map/monster.json";
 //
 import campath from "./map/campath.json";
 import { Vector } from "./vector";
@@ -37,6 +40,9 @@ const levels = [
     crane,
     crux,
     giraffe,
+    sails,
+    eagle,
+    monster
 ]
 
 enum AnimationPhase {
@@ -66,7 +72,7 @@ export class Levels {
 
         if (this.animationPhase == AnimationPhase.animating) {
             game.skyboxContainer.scale.set(animateZoom(t));
-            this.cam.set(Vector.lerp(campath[this.levelIndex-1], campath[this.levelIndex], animateTranslation(t)));
+            this.cam.set(Vector.lerp(campath[this.levelIndex - 1], campath[this.levelIndex], animateTranslation(t)));
             if (this.animationTicks > limit) {
                 this.animationPhase = AnimationPhase.idle;
                 this.animationTicks = 0;
