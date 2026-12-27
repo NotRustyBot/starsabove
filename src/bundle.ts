@@ -9,6 +9,14 @@ const bundle = {
       src: "./img/base.png"
     },
     {
+      alias: "bg",
+      src: "./img/bg.png"
+    },
+    {
+      alias: "bg_dark",
+      src: "./img/bg_dark.png"
+    },
+    {
       alias: "flag",
       src: "./img/flag.png"
     },
