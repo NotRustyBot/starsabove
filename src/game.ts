@@ -36,6 +36,7 @@ export class Game {
 
         app.ticker.add(() => {
             this.update();
+            this.draw();
         });
 
         document.addEventListener("pointermove", (e) => {
@@ -105,5 +106,8 @@ export class Game {
         this.levels.update();
         this.UI.update();
         this.sound.update();
+    }
+    draw() {
+        this.constellation?.draw();
     }
 }

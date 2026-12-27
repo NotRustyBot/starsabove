@@ -2,6 +2,7 @@ import { AlphaFilter, Container, Matrix, Rectangle, RenderTexture, SmoothGraphic
 import { Vector } from "./vector"
 import { game } from "./game";
 import { CombatStatus, Star, StarData } from "./star";
+import { asset, lerp } from "./util";
 
 export type ConstellationData = {
     name: string,
@@ -19,6 +20,9 @@ export class Constellation {
     slots: Record<string, Slot> = {};
 
     data: ConstellationData;
+    previewSnapSlot?: Slot;
+    previewIntensity = 0;
+    targetPreviewIntensity = 0;
     constructor(data: ConstellationData) {
         this.data = data;
         game.UI.showLevelName(this);
@@ -36,7 +40,6 @@ export class Constellation {
 
         const w = game.app.screen.width / 3 * 2;
         const h = game.app.screen.height / 3 * 2;
-
 
         const maxCap = Math.max(xSpread / w, ySpread / h) || 1;
         const temp = new Vector();
@@ -59,8 +62,6 @@ export class Constellation {
             const pos = data.nodes[node];
             pos.x = (pos.x - centerX) / ratio;
             pos.y = (pos.y - centerY) / ratio;
-            this.graphics.circle(pos.x, pos.y, 5);
-            this.graphics.fill({ color: 0xffffff });
 
             const slot = new Slot();
             slot.position.set(pos);
@@ -70,7 +71,7 @@ export class Constellation {
                 let suffix = "";
                 if (starcount > 1) suffix += " ".padEnd(six + 1, "I");
                 const stardata = { ...pos, name: data.name + suffix };
-                const star = new Star(stardata as StarData)
+                const star = new Star(stardata as StarData);
                 star.slotInto(slot);
                 slot.natural = true;
                 six++;
@@ -78,19 +79,58 @@ export class Constellation {
         }
 
         for (const edge of data.edges) {
-            const pos1 = data.nodes[edge.start];
-            const pos2 = data.nodes[edge.end];
-
             this.slots[edge.start].nears.add(this.slots[edge.end]);
             this.slots[edge.end].nears.add(this.slots[edge.start]);
+        }
+
+        this.graphics.filters = [new AlphaFilter({ alpha: 1 })];
+        this.draw();
+    }
+
+    draw() {
+        this.graphics.clear();
+
+        const baseColor = 0xffffff;
+        const baseAlpha = 0.2;
+        const highlightColor = 0xffffff;
+
+        for (const key in this.slots) {
+            const { x, y } = this.slots[key].position;
+            this.graphics.circle(x, y, 5);
+        }
+        this.graphics.fill({ color: baseColor, alpha: baseAlpha });
+
+
+        for (const edge of this.data.edges) {
+            const pos1 = this.slots[edge.start].position;
+            const pos2 = this.slots[edge.end].position;
 
             this.graphics.moveTo(pos1.x, pos1.y);
             this.graphics.lineTo(pos2.x, pos2.y);
+        }
+        this.graphics.stroke({ width: 1.5, color: baseColor, alpha: baseAlpha });
 
-            this.graphics.stroke({ width: 1.5, color: 0xffffff });
+
+        if (this.previewSnapSlot && this.previewIntensity > 0.0001) {
+            const pos = this.previewSnapSlot.position;
+            this.graphics.circle(pos.x, pos.y, 5);
+            this.graphics.fill({ color: highlightColor, alpha: this.previewIntensity });
+            this.graphics.circle(pos.x, pos.y, 50 * this.previewIntensity);
+            this.graphics.stroke({ width: 1, color: highlightColor, alpha: this.previewIntensity });
+
+            for (const edge of this.previewSnapSlot.nears) {
+                const pos1 = edge.position;
+                const pos2 = this.previewSnapSlot.position;
+
+                this.graphics.moveTo(pos1.x, pos1.y);
+                this.graphics.lineTo(pos2.x, pos2.y);
+                this.graphics.stroke({ width: 2.5, color: highlightColor, alpha: this.previewIntensity, texture: asset("star3") });
+            }
+
         }
 
-        this.graphics.filters = [new AlphaFilter({ alpha: 0.25 })];
+        this.previewIntensity = lerp(this.previewIntensity, this.targetPreviewIntensity, game.dt * 5);
+        this.targetPreviewIntensity = Math.max(this.targetPreviewIntensity - game.dt * 5, 0);
     }
 
     snapCheck(star: Star) {
@@ -110,6 +150,14 @@ export class Constellation {
         if (nearestDist < 50) return nearest;
     }
 
+    previewSnap(slot?: Slot) {
+        if (slot != this.previewSnapSlot) {
+            this.previewIntensity = 0;
+        }
+        this.previewSnapSlot = slot;
+
+        this.targetPreviewIntensity = slot ? 1 : 0;
+    }
 
     check() {
         let done = true;
@@ -160,6 +208,9 @@ export class Constellation {
     }
 
     snapAndClear() {
+        this.previewIntensity = 0;
+        this.targetPreviewIntensity = 0;
+        this.draw();
         const rendertexture = RenderTexture.create({ width: this.graphics.width, height: this.graphics.height });
         const transform = new Matrix().translate(this.graphics.width / 2, this.graphics.height / 2);
         this.graphics.filters = [];

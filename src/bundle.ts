@@ -58,8 +58,8 @@ const bundle = {
     },
     {
       alias: "twin",
-      src: "./img/twin.png"
-    }
+      src: "./img/star-twin.png"
+    },
   ]
 } as const;
 
