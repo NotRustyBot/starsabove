@@ -11,7 +11,7 @@ const typeLookup = {
 
 export class SoundManager {
     music = sound("Constellations [smooth loop fix]");
-    magnetic = sound("Pixie dust magnetic tug 1");
+    magnetic = sound("pixie");
     constructor() {
         let seek = parseFloat(localStorage.getItem("seek") ?? "");
         this.music.loop(true);
@@ -41,8 +41,8 @@ export class SoundManager {
 
 
     magneticVolume = 0;
-    playMagnetic() {
-        this.magneticVolume = 1;
+    playMagnetic(distance: number) {
+        this.magneticVolume = clamp(10 / distance, 0, 0.3);
     }
 
     snap = sound("Snap to node 1");

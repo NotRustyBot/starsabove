@@ -57,6 +57,10 @@ const bundle_sound = {
       src: "./audio/Pixie dust magnetic tug 5.ogg"
     },
     {
+      alias: "pixie",
+      src: "./audio/pixie.ogg"
+    },
+    {
       alias: "Pulse Travel 1",
       src: "./audio/Pulse Travel 1.ogg"
     },

@@ -4,6 +4,7 @@ import { Vectorlike } from "./vector";
 import { asset } from "./util";
 import { ScoreElement } from "./ui/scoreElement";
 import { createElement } from "./tsxFactory";
+import { StarInfoElement } from "./ui/starInfo";
 
 
 
@@ -11,10 +12,8 @@ export class UI {
 
     particles = new Array<ScoreParticle>();
     container = new Container();
-    scoreText: Text;
     exploCombatText: Text;
     pirateCombatText: Text;
-    starInfoText: Text;
     score = 0;
     retry: Sprite;
     next: Sprite;
@@ -22,14 +21,15 @@ export class UI {
     levelName: Text;
 
     scoreElement: ScoreElement;
+    starInfoElement: StarInfoElement;
 
     rootElement: HTMLDivElement;
     constructor() {
 
         this.rootElement = <div id="root"></div>;
         document.body.appendChild(this.rootElement);
-        this.scoreElement = new ScoreElement()
-        this.rootElement.appendChild(this.scoreElement.element);
+        this.scoreElement = new ScoreElement(this.rootElement)
+        this.starInfoElement = new StarInfoElement(this.rootElement)
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
@@ -58,9 +58,6 @@ export class UI {
         this.container.addChild(this.levelName);
         game.uiContainer.addChild(this.levelName);
 
-        this.scoreText = new Text({ text: "0", style: { fill: 0xffffff } });
-        this.container.addChild(this.scoreText);
-        game.uiContainer.addChild(this.scoreText);
 
         this.exploCombatText = new Text({ text: "0", style: { fill: 0x9999ff } });
         this.container.addChild(this.exploCombatText);
@@ -72,13 +69,6 @@ export class UI {
         game.uiContainer.addChild(this.pirateCombatText);
         this.pirateCombatText.y = 100;
         this.pirateCombatText.x = 100;
-
-
-        this.starInfoText = new Text({ text: "", style: { fill: 0xcccccc } });
-        this.container.addChild(this.starInfoText);
-        game.uiContainer.addChild(this.starInfoText);
-        this.starInfoText.y = 150;
-
 
 
         for (let index = 0; index < 10; index++) {
@@ -102,8 +92,7 @@ export class UI {
         position?: Vectorlike
     }) {
         this.score += score;
-        this.scoreText.text = this.score;
-
+        this.scoreElement.score = this.score;
         if (sourceInfo && sourceInfo.position) {
             const particle = this.emitText();
             particle.age = 0;
@@ -133,9 +122,6 @@ export class UI {
 
     infoClaimToken?: object;
     showStarInfoText(text: string, ct: object) {
-        this.starInfoText.text = text;
-        this.starInfoText.visible = true;
-        this.infoClaimToken = ct;
     }
 
     hideStarInfoText(ct: object) {
@@ -166,7 +152,7 @@ export class UI {
 
     reset() {
         this.score = 0;
-        this.scoreText.text = this.score;
+        this.scoreElement.score = this.score;
     }
 }
 

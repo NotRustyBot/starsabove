@@ -12,8 +12,40 @@ body {
 #root {
   position: absolute;
   width: 100vw;
+  margin: auto;
   height: 100vh;
   top: 0;
   pointer-events: none;
   color: white;
+}
+
+
+.score {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.score-value {
+  width: min-content;
+  padding: 10px;
+  font-size: 21px;
+}
+
+.animation-score-change {
+  animation: scoreChange 300ms;
+}
+
+@keyframes scoreChange {
+  0% {
+    transform: scale(150%);
+  }
+
+  100% {
+    transform: scale(100%);
+  }
+}
+
+.star-info {
+  
 }

@@ -123,7 +123,7 @@ export class Constellation {
             }
         }
 
-        if (nearestDist < 50) return nearest;
+        if (nearestDist < 100) return nearest;
     }
 
 

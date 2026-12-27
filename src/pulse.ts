@@ -10,7 +10,7 @@ export type Emission = (a: Slot, b: Slot) => boolean;
 export class Pulse {
     sprite: Sprite;
 
-    constructor(public from: Slot, public to: Slot, public score: number, public emissionSet: Array<Emission>, public allowlist: Set<Slot>) {
+    constructor(public from: Slot, public to: Slot, public score: number, public emissionSet: Array<Emission>, public allowlist: Set<Slot>, public tint: number) {
         emissionSet.push((a, b) => (a == from || a == to) && (b == from || b == to));
         this.sprite = new Sprite(asset("pulse"));
         game.constellationContainer.addChild(this.sprite);
@@ -20,6 +20,7 @@ export class Pulse {
         this.sprite.rotation = this.to.position.diff(this.from.position).toAngle();
         this.distance = from.position.distance(to.position);
         game.sound.playPulse(from.star!);
+        this.sprite.tint = tint;
     }
 
     distance = 0;

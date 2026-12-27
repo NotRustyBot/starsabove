@@ -139,9 +139,10 @@ export class Star {
                 const newPos = game.constMouse;
                 this.velocity.set(newPos.diff(this.container));
                 this.container.position.set(newPos.x, newPos.y);
-                if (game.constellation.snapCheck(this)) {
+                const snap = game.constellation.snapCheck(this);
+                if (snap) {
                     pull = true;
-                    game.sound.playMagnetic();
+                    game.sound.playMagnetic(snap!.position.distance(this.container));
                 }
             } else {
                 if (this.container.y > this.floor - 5 && this.velocity.length() < 0.1) {
@@ -263,7 +264,7 @@ export class Star {
                     if (!near.star) continue;
                     const allowlist = new Set<Slot>();
                     [...game.stars].filter(e => e.slot).map(e => e.slot!).forEach(e => allowlist.add(e));
-                    new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet, allowlist);
+                    new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet, allowlist, this.sprite.tint);
                 }
             } else {
                 game.UI.add(5, { color: 0xff9999, name: "Regret", position: this });
@@ -332,7 +333,7 @@ export class Star {
                 if (!near.star) continue;
                 if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
                 if (!pulse.allowlist.has(near)) continue;
-                new Pulse(this.slot!, near, pulse.score, pulse.emissionSet, pulse.allowlist);
+                new Pulse(this.slot!, near, pulse.score, pulse.emissionSet, pulse.allowlist, pulse.tint);
             }
         }
 
@@ -346,7 +347,7 @@ export class Star {
                     if (!near.star) continue;
                     if (pulse.emissionSet.some((e) => e(star.slot!, near))) continue;
                     if (!pulse.allowlist.has(near)) continue;
-                    new Pulse(star.slot, near, pulse.score, pulse.emissionSet, pulse.allowlist);
+                    new Pulse(star.slot, near, pulse.score, pulse.emissionSet, pulse.allowlist, pulse.tint);
                 }
             }
         }
