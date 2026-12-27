@@ -5,8 +5,96 @@ const bundle_sound = {
   name: "bundle_sound",
   assets: [
     {
+      alias: "Clank 1",
+      src: "./audio/Clank 1.ogg"
+    },
+    {
+      alias: "Clank 2",
+      src: "./audio/Clank 2.ogg"
+    },
+    {
+      alias: "Clank 3",
+      src: "./audio/Clank 3.ogg"
+    },
+    {
+      alias: "Clank 4",
+      src: "./audio/Clank 4.ogg"
+    },
+    {
+      alias: "Constellations",
+      src: "./audio/Constellations.mp3"
+    },
+    {
       alias: "hihat_closed01",
       src: "./audio/hihat_closed01.ogg"
+    },
+    {
+      alias: "Level Complete",
+      src: "./audio/Level Complete.ogg"
+    },
+    {
+      alias: "Level Failure",
+      src: "./audio/Level Failure.ogg"
+    },
+    {
+      alias: "Pixie dust magnetic tug 1",
+      src: "./audio/Pixie dust magnetic tug 1.ogg"
+    },
+    {
+      alias: "Pixie dust magnetic tug 2",
+      src: "./audio/Pixie dust magnetic tug 2.ogg"
+    },
+    {
+      alias: "Pixie dust magnetic tug 3",
+      src: "./audio/Pixie dust magnetic tug 3.ogg"
+    },
+    {
+      alias: "Pixie dust magnetic tug 4",
+      src: "./audio/Pixie dust magnetic tug 4.ogg"
+    },
+    {
+      alias: "Pixie dust magnetic tug 5",
+      src: "./audio/Pixie dust magnetic tug 5.ogg"
+    },
+    {
+      alias: "Pulse Travel 1",
+      src: "./audio/Pulse Travel 1.ogg"
+    },
+    {
+      alias: "Pulse Travel 2",
+      src: "./audio/Pulse Travel 2.ogg"
+    },
+    {
+      alias: "Pulse Travel 3",
+      src: "./audio/Pulse Travel 3.ogg"
+    },
+    {
+      alias: "Pulse Travel 4",
+      src: "./audio/Pulse Travel 4.ogg"
+    },
+    {
+      alias: "Pulse Travel 5",
+      src: "./audio/Pulse Travel 5.ogg"
+    },
+    {
+      alias: "Snap to node 1",
+      src: "./audio/Snap to node 1.ogg"
+    },
+    {
+      alias: "Snap to node 2",
+      src: "./audio/Snap to node 2.ogg"
+    },
+    {
+      alias: "Snap to node 3",
+      src: "./audio/Snap to node 3.ogg"
+    },
+    {
+      alias: "Snap to node 4",
+      src: "./audio/Snap to node 4.ogg"
+    },
+    {
+      alias: "Snap to node 5",
+      src: "./audio/Snap to node 5.ogg"
     }
   ]
 } as const;

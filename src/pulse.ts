@@ -19,6 +19,7 @@ export class Pulse {
 
         this.sprite.rotation = this.to.position.diff(this.from.position).toAngle();
         this.distance = from.position.distance(to.position);
+        game.sound.playPulse();
     }
 
     distance = 0;

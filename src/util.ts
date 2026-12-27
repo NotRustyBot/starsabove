@@ -1,6 +1,7 @@
 import { Assets, Color, ColorSource, Texture } from "pixi.js";
 import { type BundleAliases } from "./bundle.ts";
 import { Vector, type Vectorlike } from "./vector.ts";
+import bundle_sound, { Bundle_soundAliases, Bundle_soundAsset } from "./bundle_sound.ts";
 //import bundle_sound, { Bundle_soundAliases, Bundle_soundAsset } from "./bundle_sound.ts";
 
 
@@ -67,11 +68,14 @@ export function fixAngle(angle: number) {
     return angle;
 }
 
-export function interpolateColors(a: ColorSource, b: ColorSource, ratio: number) {
-    a = new Color(a);
-    b = new Color(b);
-    const out = new Color([a.red + (b.red - a.red) * ratio, a.green + (b.green - a.green) * ratio, a.blue + (b.blue - a.blue) * ratio]);
-    return out;
+export function interpolateColors(a: number, b: number, ratio: number) {
+    const ar = (a >> 16) & 0xff;
+    const ag = (a >> 8) & 0xff;
+    const ab = a & 0xff;
+    const br = (b >> 16) & 0xff;
+    const bg = (b >> 8) & 0xff;
+    const bb = b & 0xff;
+    return ((ar + (br - ar) * ratio) << 16) + ((ag + (bg - ag) * ratio) << 8) + (ab + (bb - ab) * ratio);
 }
 
 export function toNearest<T extends { position: Vector }>(position: Vectorlike) {
@@ -80,12 +84,12 @@ export function toNearest<T extends { position: Vector }>(position: Vectorlike) 
     }
 }
 
-/*
+
 export function sound(file: Bundle_soundAliases) {
     const path = bundle_sound.assets.find((asset: Bundle_soundAsset) => asset.alias === file)!;
     if (path == undefined) throw new Error(file + " isnt a valid sound")
     return new Howl({ src: [path.src], volume: 1 });
-}*/
+}
 
 export function pixelated(sprite: { texture: Texture }) {
     sprite.texture.source.scaleMode = "nearest";

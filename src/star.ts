@@ -141,6 +141,7 @@ export class Star {
                 this.container.position.set(newPos.x, newPos.y);
                 if (game.constellation.snapCheck(this)) {
                     pull = true;
+                    game.sound.playMagnetic();
                 }
             } else {
                 if (this.container.y > this.floor - 5 && this.velocity.length() < 0.1) {
@@ -224,6 +225,7 @@ export class Star {
         const emisionSet = new Array<Emission>();
         if (slot) {
             this.slotInto(slot)
+            game.sound.playSnap();
 
             if (this.emotion == NebulaType.joy) {
                 let joyBonus = 5;

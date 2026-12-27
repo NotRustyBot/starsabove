@@ -140,6 +140,7 @@ export class Constellation {
         if (done && game.pulses.size == 0) {
             if (this.data.score && this.data.score > game.UI.score) {
                 this.destroy(true);
+                game.sound.playFailure();
                 game.levels.spawnLevel();
                 game.UI.reset();
             } else {

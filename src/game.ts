@@ -6,6 +6,7 @@ import { Constellation, ConstellationData } from "./constellation";
 import { Pulse } from "./pulse";
 import { UI } from "./UI";
 import { Levels } from "./levels";
+import { SoundManager } from "./soundManager";
 
 
 
@@ -53,6 +54,7 @@ export class Game {
     holdingStar?: Star;
     UI!: UI;
     levels!: Levels;
+    sound = new SoundManager();
 
     init() {
         this.UI = new UI();
@@ -95,5 +97,6 @@ export class Game {
 
         this.levels.update();
         this.UI.update();
+        this.sound.update();
     }
 }

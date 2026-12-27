@@ -2,6 +2,10 @@ import { Container, Sprite, Text } from "pixi.js";
 import { game } from "./game";
 import { Vectorlike } from "./vector";
 import { asset } from "./util";
+import { ScoreElement } from "./ui/scoreElement";
+import { createElement } from "./tsxFactory";
+
+
 
 export class UI {
 
@@ -17,7 +21,16 @@ export class UI {
 
     levelName: Text;
 
+    scoreElement: ScoreElement;
+
+    rootElement: HTMLDivElement;
     constructor() {
+
+        this.rootElement = <div id="root"></div>;
+        document.body.appendChild(this.rootElement);
+        this.scoreElement = new ScoreElement()
+        this.rootElement.appendChild(this.scoreElement.element);
+
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
         game.uiContainer.addChild(this.retry);
@@ -100,7 +113,6 @@ export class UI {
             particle.text.style.fill = sourceInfo.color ?? 0xffffff;
         }
     }
-
 
     private rollingParticleIndex = 0;
     emitText() {
