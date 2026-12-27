@@ -61,24 +61,20 @@ const bundle_sound = {
       src: "./audio/pixie.ogg"
     },
     {
-      alias: "Pulse Travel 1",
-      src: "./audio/Pulse Travel 1.ogg"
+      alias: "Pulse 1",
+      src: "./audio/Pulse 1.ogg"
     },
     {
-      alias: "Pulse Travel 2",
-      src: "./audio/Pulse Travel 2.ogg"
+      alias: "Pulse 2",
+      src: "./audio/Pulse 2.ogg"
     },
     {
-      alias: "Pulse Travel 3",
-      src: "./audio/Pulse Travel 3.ogg"
+      alias: "Pulse 3",
+      src: "./audio/Pulse 3.ogg"
     },
     {
-      alias: "Pulse Travel 4",
-      src: "./audio/Pulse Travel 4.ogg"
-    },
-    {
-      alias: "Pulse Travel 5",
-      src: "./audio/Pulse Travel 5.ogg"
+      alias: "Pulse 4",
+      src: "./audio/Pulse 4.ogg"
     },
     {
       alias: "Snap to node 1",

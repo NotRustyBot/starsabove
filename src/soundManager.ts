@@ -61,7 +61,7 @@ export class SoundManager {
         this.play(this.snap);
     }
 
-    pulses = [sound("Pulse Travel 1"), sound("Pulse Travel 2"), sound("Pulse Travel 3"), sound("Pulse Travel 4")];
+    pulses = [sound("Pulse 1"), sound("Pulse 2"), sound("Pulse 3"), sound("Pulse 4")];
     playPulse(star: Star) {
         this.play(this.pulses[typeLookup[star.data.type]]);
     }

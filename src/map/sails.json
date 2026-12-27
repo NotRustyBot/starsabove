@@ -29,7 +29,7 @@
             "x": -6.164,
             "y": -194.521,
             "type": "star3",
-            "repeater": true
+            "bonus": ["repeater"]
         },
         "8": {
             "x": 329.909,

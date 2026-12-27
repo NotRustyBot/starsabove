@@ -7,6 +7,7 @@ import { Pulse } from "./pulse";
 import { UI } from "./UI";
 import { Levels } from "./levels";
 import { SoundManager } from "./soundManager";
+import { BonusType } from "./bonus";
 
 
 
@@ -46,6 +47,12 @@ export class Game {
             this.holdingStar?.release();
             this.holdingStar = undefined;
         });
+
+
+        document.addEventListener("keydown", (e) => {
+            game.levels.endLevel();
+            game.levels.confirmEndLevel();
+        });
     }
 
     mouse = new Vector();
@@ -66,9 +73,9 @@ export class Game {
 
         this.levels = new Levels();
 
-        new Star({ x: -100, y: -100, type: StarType.one, name: "Pearl" });
-        new Star({ x: -50, y: 50, type: StarType.one, name: "Ash"});
-        new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle"});
+        new Star({ x: -100, y: -100, type: StarType.one, name: "Pearl", bonus: [] });
+        new Star({ x: -50, y: 50, type: StarType.one, name: "Ash" });
+        new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle" });
 
 
         for (let index = 0; index < 0; index++) {
