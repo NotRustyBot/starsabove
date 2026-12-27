@@ -20,22 +20,12 @@ export type StarData = {
     base?: "explorers" | "pirates"
 } & Vectorlike
 
-export enum CombatStatus {
-    free,
-    explo,
-    pirat
-}
-
 export class Star {
     container = new Container();
     sprite: Sprite;
     aura: Sprite;
-    flag: Sprite;
-    base?: Sprite;
-    twin?: Sprite;
     slot?: Slot;
     velocity = new Vector();
-    combatStatus = CombatStatus.free;
 
 
     get x() {
@@ -92,44 +82,26 @@ export class Star {
         this.aura.scale.set(0.5);
         this.container.addChild(this.aura);
 
-        if(this.data.name == "Hydrus"){
-            this.sprite.tint = 0xffee99;
-        }
-
-
-        if (this.data.base) {
-            this.base = new Sprite(asset("base"));
-            this.base.visible = this.data.base ? true : false;
-            this.base.anchor.set(0.5);
-            this.base.y = -30;
-            this.container.addChild(this.base);
-
-            if (this.data.base == "explorers") {
-                this.base.tint = 0x9999ff;
-                this.combatStatus = CombatStatus.explo;
-            } else {
-                this.base.tint = 0xffaa00;
-                this.combatStatus = CombatStatus.pirat;
-            }
-        }
+        if (this.data.name == "Hydrus") this.sprite.tint = 0xffee99;
+        if (this.data.name == "Pearl") this.sprite.tint = 0xccddee;
+        if (this.data.name == "Sails") this.sprite.tint = 0xaaaaff;
 
 
         if (this.bonus.has(BonusType.doubleIncoming)) {
             this.sprite.tint = bonusInfo[BonusType.doubleIncoming].color!;
         }
 
-        this.flag = new Sprite(asset("flag"));
-        this.flag.visible = false;
-        this.flag.anchor.set(0.5);
-        this.flag.y = -30;
-        this.container.addChild(this.flag);
-
         if (this.bonus.has(BonusType.twin)) {
-            this.twin = new Sprite(asset("twin"));
-            this.twin.anchor.set(0.5);
-            this.container.addChild(this.twin);
+            this.sprite.texture = asset("star-hole");
         }
 
+        if (this.bonus.has(BonusType.neutron)) {
+            this.sprite.texture = asset("star-neutron");
+        }
+
+        if (this.bonus.has(BonusType.silent)) {
+            this.sprite.tint = bonusInfo.silent.color!;
+        }
 
         game.stars.add(this);
     }
@@ -242,108 +214,73 @@ export class Star {
                 new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet, allowlist, this.sprite.tint);
             }
 
-
-            // combat
-            let action = true;
-            while (action) {
-                action = false;
-                for (const star of game.stars) {
-                    if (!star.slot) continue;
-                    if (star.combatStatus != CombatStatus.free) continue;
-                    let exploPower = 0;
-                    let piratePower = 0;
-                    for (const near of star.slot.nears) {
-                        if (!near.star) continue;
-                        if (near.star.combatStatus == CombatStatus.explo) exploPower += scoreLookup[near.star.data.type].score;
-                        if (near.star.combatStatus == CombatStatus.pirat) piratePower += scoreLookup[near.star.data.type].score;
-                    }
-
-                    if (exploPower > piratePower) {
-                        star.combatStatus = CombatStatus.explo;
-                        action = true;
-                        star.updateFlag();
-                    } else if (piratePower > 0) {
-                        star.combatStatus = CombatStatus.pirat;
-                        action = true;
-                        star.updateFlag();
-                    }
-                }
-            }
-
-
-            let totalExploPower = 0;
-            let totalPiratePower = 0;
             for (const star of game.stars) {
+                if (!star.bonus.has(BonusType.neutron)) continue;
                 if (!star.slot) continue;
-                if (star.combatStatus == CombatStatus.free) continue;
-                if (star.combatStatus == CombatStatus.pirat) {
-                    totalPiratePower += scoreLookup[star.data.type].score;
-                } else {
-                    totalExploPower += scoreLookup[star.data.type].score;
-                }
+                if (star == this) continue;
+                star.neutronStar();
             }
-
-            game.UI.setCombat(totalExploPower, totalPiratePower);
         }
     }
 
-    updateFlag() {
-        if (this.combatStatus == CombatStatus.free || this.data.base) {
-            this.flag.visible = false;
-        } else if (this.combatStatus == CombatStatus.explo) {
-            this.flag.visible = true;
-            this.flag.tint = 0x9999ff;
-        } else {
-            this.flag.visible = true;
-            this.flag.tint = 0xffaa00;
+    neutronStar() {
+        const emisionSet = new Array<Emission>();
+        for (const near of this.slot!.nears) {
+            if (!near.star) continue;
+            const allowlist = new Set<Slot>();
+            [...game.stars].filter(e => e.slot).map(e => e.slot!).forEach(e => allowlist.add(e));
+            new Pulse(this.slot!, near, scoreLookup[this.data.type].score, emisionSet, allowlist, bonusInfo.neutron.color!);
         }
     }
 
     hit(pulse: Pulse) {
         let useScore = pulse.score;
 
-        let useBonusTint = 0xffffff;
-        let useBonusText: string | undefined = undefined;
+        if (!this.bonus.has(BonusType.silent)) {
+            let useBonusTint = 0xffffff;
+            let useBonusText: string | undefined = undefined;
 
-        if (this.bonus.has(BonusType.doubleIncoming)) {
-            useScore *= 2;
-            useBonusTint = bonusInfo.doubleIncoming.color!;
-            useBonusText = bonusInfo.doubleIncoming.name
-        }
-
-        if (this.bonus.has(BonusType.repeater) || this.bonus.has(BonusType.pulsar)) {
-            let useReplayScore = useScore;
-            let useReplayTint = pulse.tint;
-
-            if (this.bonus.has(BonusType.pulsar)) {
-                useReplayScore *= 2;
-                useReplayTint = bonusInfo.pulsar.color!;
+            if (this.bonus.has(BonusType.doubleIncoming)) {
+                useScore *= 2;
+                useBonusTint = bonusInfo.doubleIncoming.color!;
+                useBonusText = bonusInfo.doubleIncoming.name
             }
 
-            for (const near of this.slot!.nears) {
-                if (!near.star) continue;
-                if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
-                if (!pulse.allowlist.has(near)) continue;
-                new Pulse(this.slot!, near, useReplayScore, pulse.emissionSet, pulse.allowlist, useReplayTint);
-            }
-        }
+            if (this.bonus.has(BonusType.repeater) || this.bonus.has(BonusType.pulsar)) {
+                let useReplayScore = useScore;
+                let useReplayTint = pulse.tint;
 
-        if (this.bonus.has(BonusType.twin)) {
-            for (const star of game.stars) {
-                if (!star.slot) continue;
-                if (star == this) continue;
-                if (this.bonus.has(BonusType.twin)) continue;
+                if (this.bonus.has(BonusType.pulsar)) {
+                    useReplayScore *= 2;
+                    useReplayTint = bonusInfo.pulsar.color!;
+                }
 
-                for (const near of star.slot!.nears) {
+                for (const near of this.slot!.nears) {
                     if (!near.star) continue;
-                    if (pulse.emissionSet.some((e) => e(star.slot!, near))) continue;
+                    if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
                     if (!pulse.allowlist.has(near)) continue;
-                    new Pulse(star.slot, near, useScore, pulse.emissionSet, pulse.allowlist, pulse.tint);
+                    new Pulse(this.slot!, near, useReplayScore, pulse.emissionSet, pulse.allowlist, useReplayTint);
                 }
             }
+
+            if (this.bonus.has(BonusType.twin)) {
+                for (const star of game.stars) {
+                    if (!star.slot) continue;
+                    if (star == this) continue;
+                    if (!star.bonus.has(BonusType.twin)) continue;
+
+                    for (const near of star.slot!.nears) {
+                        if (!near.star) continue;
+                        if (pulse.emissionSet.some((e) => e(star.slot!, near))) continue;
+                        if (!pulse.allowlist.has(near)) continue;
+                        new Pulse(star.slot, near, useScore, pulse.emissionSet, pulse.allowlist, pulse.tint);
+                    }
+                }
+            }
+
+            game.UI.addScore(useScore, { position: pulse.to.position, name: useBonusText, color: useBonusTint });
         }
 
-        game.UI.addScore(useScore, { position: pulse.to.position, name: useBonusText, color: useBonusTint });
         game.constellation.check();
     }
 

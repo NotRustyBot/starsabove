@@ -1,7 +1,7 @@
 import { AlphaFilter, Container, Matrix, Rectangle, RenderTexture, SmoothGraphics } from "pixi.js"
 import { Vector } from "./vector"
 import { game } from "./game";
-import { CombatStatus, Star, StarData } from "./star";
+import { Star, StarData } from "./star";
 import { asset, lerp } from "./util";
 
 export type ConstellationData = {
@@ -189,16 +189,9 @@ export class Constellation {
             const slot = this.slots[key];
             if (slot.star) {
 
-                if (!slot.star.data.base) {
-                    slot.star.combatStatus = CombatStatus.free;
-                }
-
-                slot.star.updateFlag();
-
                 if (slot.natural && reset) {
                     slot.star.destroy();
                 }
-
 
                 slot.star.slot = undefined;
                 slot.star = undefined;

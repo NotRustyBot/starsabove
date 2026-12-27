@@ -10,9 +10,6 @@ import { SoundManager } from "./soundManager";
 import { BonusType } from "./bonus";
 import { asset } from "./util";
 
-
-import { LeaderboardService } from "./leaderboard";
-
 export const random = new Random();
 export let game: Game;
 

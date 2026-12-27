@@ -21,8 +21,11 @@
         "4": {
             "x": 363.699,
             "y": 326.027,
-            "type": "star2",
-            "base": "pirates"
+            "type": "star1",
+            "bonus": [
+                "silent",
+                "neutron"
+            ]
         },
         "5": {
             "x": 65.982,
@@ -48,7 +51,9 @@
             "x": -367.808,
             "y": -230.137,
             "type": "star2",
-            "base": "explorers"
+            "bonus": [
+                "silent"
+            ]
         },
         "11": {
             "x": -378.767,

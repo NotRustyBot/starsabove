@@ -17,8 +17,6 @@ export class UI {
 
     particles = new Array<ScoreParticle>();
     container = new Container();
-    exploCombatText: Text;
-    pirateCombatText: Text;
     score = 0;
     retry: Sprite;
     next: Sprite;
@@ -65,20 +63,6 @@ export class UI {
                 game.levels.confirmEndLevel();
             }
         });
-
-
-
-        this.exploCombatText = new Text({ text: "0", style: { fill: 0x9999ff } });
-        this.container.addChild(this.exploCombatText);
-        game.uiContainer.addChild(this.exploCombatText);
-        this.exploCombatText.y = 100;
-
-        this.pirateCombatText = new Text({ text: "0", style: { fill: 0xffaa00 } });
-        this.container.addChild(this.pirateCombatText);
-        game.uiContainer.addChild(this.pirateCombatText);
-        this.pirateCombatText.y = 100;
-        this.pirateCombatText.x = 100;
-
 
         for (let index = 0; index < 10; index++) {
             this.particles.push({
@@ -173,11 +157,6 @@ export class UI {
         }
 
         this.starInfoElement.update();
-    }
-
-    setCombat(totalExploPower: number, totalPiratePower: number) {
-        this.exploCombatText.text = totalExploPower;
-        this.pirateCombatText.text = totalPiratePower;
     }
 
     reset() {

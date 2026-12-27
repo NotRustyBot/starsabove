@@ -16,6 +16,7 @@ import campath from "./map/campath.json";
 import { Vector } from "./vector";
 import { createEasing } from "./util";
 import { HColor, HSV } from "./color";
+import { LeaderboardService } from "./leaderboard";
 
 
 const animateZoom = createEasing({
@@ -73,7 +74,7 @@ export class Levels {
     nextColor = new HColor();
 
     update() {
-        this.animationTicks += game.dt;
+        this.animationTicks += game.dt*10;
         const limit = 2;
 
         let t = this.animationTicks / limit;
@@ -119,11 +120,23 @@ export class Levels {
     endLevel() {
         this.levelDone = true;
         game.sound.playSuccess();
+        let board = "stars-above-" + (levels[this.levelIndex].name).toLowerCase();
 
-        if (this.levelIndex == 1 && !game.nickname) game.UI.showNickQuery(()=>{});
+        if (this.levelIndex == 1 && !game.nickname) {
+            game.UI.showLeaderboard(board)
+            game.UI.showNickQuery((nick) => {
+                if (nick) game.UI.showLeaderboard(board)
+            });
+        }
 
-        if (this.levelIndex > 1) {
-            game.UI.showLeaderboard("stars-above-chameleon");
+        if (this.levelIndex > 1 || (this.levelIndex == 1 && game.nickname)) {
+            if (game.nickname) {
+                LeaderboardService.postScore(game.UI.score, game.nickname, board).then(() => {
+                    game.UI.showLeaderboard(board);
+                });
+            } else {
+                game.UI.showLeaderboard(board);
+            }
         }
     }
 
