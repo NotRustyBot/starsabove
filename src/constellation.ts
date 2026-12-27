@@ -61,6 +61,8 @@ export class Constellation {
         const centerX = (minX + maxX) / 2;
         const centerY = (minY + maxY) / 2;
 
+        let six = 1;
+        const starcount = Object.entries(data.nodes).filter(e => e[1].type).length;
         for (const node in data.nodes) {
             const pos = data.nodes[node];
             pos.x = (pos.x - centerX) / ratio;
@@ -73,9 +75,13 @@ export class Constellation {
             this.slots[node] = slot;
 
             if (pos.type) {
-                const star = new Star(pos as StarData)
+                let suffix = "";
+                if (starcount > 1) suffix += " ".padEnd(six + 1, "I");
+                const stardata = { ...pos, name: data.name + suffix };
+                const star = new Star(stardata as StarData)
                 star.slotInto(slot);
                 slot.natural = true;
+                six++;
             }
 
             if (pos.nebula) {
@@ -104,7 +110,6 @@ export class Constellation {
     }
 
     snapCheck(star: Star) {
-        if(game.pulses.size > 0) return undefined;
         let nearest: Slot | undefined = undefined;
         let nearestDist = Infinity;
         for (const key in this.slots) {
@@ -148,7 +153,7 @@ export class Constellation {
             const slot = this.slots[key];
             if (slot.star) {
 
-                if(!slot.star.data.base) {
+                if (!slot.star.data.base) {
                     slot.star.combatStatus = CombatStatus.free;
                 }
 

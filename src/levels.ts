@@ -9,6 +9,7 @@ import giraffe from "./map/giraffe.json";
 import sails from "./map/sails.json";
 import eagle from "./map/eagle.json";
 import monster from "./map/monster.json";
+import leo from "./map/leo.json";
 import gemini from "./map/gemini.json";
 //
 import campath from "./map/campath.json";
@@ -44,6 +45,7 @@ const levels = [
     sails,
     eagle,
     monster,
+    leo,
     gemini
 ]
 

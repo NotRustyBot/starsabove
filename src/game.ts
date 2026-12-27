@@ -36,12 +36,12 @@ export class Game {
             this.update();
         });
 
-        document.addEventListener("mousemove", (e) => {
+        document.addEventListener("pointermove", (e) => {
             this.mouse.set(e);
             this.constMouse.set(this.mouse).sub(this.constellationContainer);
         });
 
-        document.addEventListener("mouseup", (e) => {
+        document.addEventListener("pointerup", (e) => {
             this.holdingStar?.release();
             this.holdingStar = undefined;
         });
@@ -64,13 +64,13 @@ export class Game {
 
         this.levels = new Levels();
 
-        new Star({ x: -100, y: -100, type: StarType.one });
-        new Star({ x: -50, y: 50, type: StarType.one });
-        new Star({ x: 0, y: -50, type: StarType.four });
+        new Star({ x: -100, y: -100, type: StarType.one, name: "Pearl" });
+        new Star({ x: -50, y: 50, type: StarType.one, name: "Ash"});
+        new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle"});
 
 
         for (let index = 0; index < 0; index++) {
-            new Star({ x: -50, y: 50, type: StarType.one });
+            new Star({ x: -50, y: 50, type: StarType.one, name: "Test " + index });
         }
     }
 

@@ -10,7 +10,7 @@ export type Emission = (a: Slot, b: Slot) => boolean;
 export class Pulse {
     sprite: Sprite;
 
-    constructor(public from: Slot, public to: Slot, public score: number, public emissionSet: Array<Emission>) {
+    constructor(public from: Slot, public to: Slot, public score: number, public emissionSet: Array<Emission>, public allowlist: Set<Slot>) {
         emissionSet.push((a, b) => (a == from || a == to) && (b == from || b == to));
         this.sprite = new Sprite(asset("pulse"));
         game.constellationContainer.addChild(this.sprite);

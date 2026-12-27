@@ -10,6 +10,7 @@ export class UI {
     scoreText: Text;
     exploCombatText: Text;
     pirateCombatText: Text;
+    starInfoText: Text;
     score = 0;
     retry: Sprite;
     next: Sprite;
@@ -29,11 +30,11 @@ export class UI {
         this.next.y = game.app.screen.height - this.next.height;
         this.next.x = game.app.screen.width - this.next.width;
 
-        this.retry.addEventListener("click", () => {
+        this.retry.addEventListener("pointerdown", () => {
             game.levels.retry();
         });
 
-        this.next.addEventListener("click", () => {
+        this.next.addEventListener("pointerdown", () => {
             if (game.levels.levelDone) {
                 game.levels.confirmEndLevel();
             }
@@ -59,6 +60,11 @@ export class UI {
         this.pirateCombatText.y = 100;
         this.pirateCombatText.x = 100;
 
+
+        this.starInfoText = new Text({ text: "", style: { fill: 0xcccccc } });
+        this.container.addChild(this.starInfoText);
+        game.uiContainer.addChild(this.starInfoText);
+        this.starInfoText.y = 150;
 
 
 
@@ -111,6 +117,17 @@ export class UI {
 
     hideLevelName() {
         this.levelName.visible = false;
+    }
+
+    infoClaimToken?: object;
+    showStarInfoText(text: string, ct: object) {
+        this.starInfoText.text = text;
+        this.starInfoText.visible = true;
+        this.infoClaimToken = ct;
+    }
+
+    hideStarInfoText(ct: object) {
+        if (ct == this.infoClaimToken) this.starInfoText.visible = false;
     }
 
     update() {

@@ -14,6 +14,7 @@ export enum StarType {
 
 export type StarData = {
     type: StarType,
+    name: string,
     repeater?: true,
     twin?: true,
     base?: "explorers" | "pirates"
@@ -59,8 +60,25 @@ export class Star {
 
         this.container.interactive = true;
 
-        this.container.addEventListener("mousedown", (e) => {
+        this.container.addEventListener("pointerdown", (e) => {
             game.holdingStar = this;
+        })
+
+        this.container.addEventListener("mouseenter", (e) => {
+            let text = this.data.name + "\n";
+            text += `power: ${scoreLookup[this.data.type].score}\n`
+            if (this.emotion == NebulaType.joy) text += "Joy: +5 when surrounded by stars\n"
+            if (this.emotion == NebulaType.hope) text += "Hope: +2 for every empty connection\n"
+            if (this.emotion == NebulaType.lonely) text += "Lonely: +5 when surrounded by nothing\n"
+            if (this.emotion == NebulaType.regret) text += "Regret: +5, does not pulse\n"
+            if (this.data.repeater) text += "Repeater: replays incoming pulses"
+            if (this.data.base == "explorers") text += "Explorers base"
+            if (this.data.base == "pirates") text += "Pirate base"
+            game.UI.showStarInfoText(text, this);
+        })
+
+        this.container.addEventListener("mouseleave", (e) => {
+            game.UI.hideStarInfoText(this);
         })
 
         this.repeater = new Sprite(asset("repeater"));
@@ -177,6 +195,10 @@ export class Star {
             this.sprite.rotation = Math.sin(t * 3) * 0.1;
             this.sprite.scale.set(Math.sin(t * 10) * 0.05 + 1);
         }
+
+        if (this.data.name == "Pearl") {
+            this.sprite.alpha = 0.75 + 0.25 * Math.abs(Math.sin(t));
+        }
     }
 
     emotion?: NebulaType;
@@ -233,7 +255,9 @@ export class Star {
             if (this.emotion != NebulaType.regret) {
                 for (const near of slot.nears) {
                     if (!near.star) continue;
-                    new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet);
+                    const allowlist = new Set<Slot>();
+                    [...game.stars].filter(e => e.slot).map(e => e.slot!).forEach(e => allowlist.add(e));
+                    new Pulse(slot, near, scoreLookup[this.data.type].score, emisionSet, allowlist);
                 }
             } else {
                 game.UI.add(5, { color: 0xff9999, name: "Regret", position: this });
@@ -301,7 +325,8 @@ export class Star {
             for (const near of this.slot!.nears) {
                 if (!near.star) continue;
                 if (pulse.emissionSet.some((e) => e(this.slot!, near))) continue;
-                new Pulse(this.slot!, near, pulse.score, pulse.emissionSet);
+                if (!pulse.allowlist.has(near)) continue;
+                new Pulse(this.slot!, near, pulse.score, pulse.emissionSet, pulse.allowlist);
             }
         }
 
@@ -314,7 +339,8 @@ export class Star {
                 for (const near of star.slot!.nears) {
                     if (!near.star) continue;
                     if (pulse.emissionSet.some((e) => e(star.slot!, near))) continue;
-                    new Pulse(star.slot, near, pulse.score, pulse.emissionSet);
+                    if (!pulse.allowlist.has(near)) continue;
+                    new Pulse(star.slot, near, pulse.score, pulse.emissionSet, pulse.allowlist);
                 }
             }
         }
