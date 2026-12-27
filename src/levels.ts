@@ -11,6 +11,7 @@ import eagle from "./map/eagle.json";
 import monster from "./map/monster.json";
 import leo from "./map/leo.json";
 import gemini from "./map/gemini.json";
+import ursa from "./map/ursa.json";
 //
 import campath from "./map/campath.json";
 import { Vector } from "./vector";
@@ -46,7 +47,8 @@ const levels = [
     eagle,
     monster,
     leo,
-    gemini
+    gemini,
+    ursa,
 ]
 
 enum AnimationPhase {

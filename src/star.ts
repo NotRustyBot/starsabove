@@ -66,14 +66,15 @@ export class Star {
 
         this.container.addEventListener("mouseenter", (e) => {
             let text = this.data.name + "\n";
-            text += `power: ${scoreLookup[this.data.type].score}\n`
+            text += `Power: ${scoreLookup[this.data.type].score}\n`
             if (this.emotion == NebulaType.joy) text += "Joy: +5 when surrounded by stars\n"
             if (this.emotion == NebulaType.hope) text += "Hope: +2 for every empty connection\n"
             if (this.emotion == NebulaType.lonely) text += "Lonely: +5 when surrounded by nothing\n"
             if (this.emotion == NebulaType.regret) text += "Regret: +5, does not pulse\n"
-            if (this.data.repeater) text += "Repeater: replays incoming pulses"
-            if (this.data.base == "explorers") text += "Explorers base"
-            if (this.data.base == "pirates") text += "Pirate base"
+            if (this.data.repeater) text += "Repeater: replays incoming pulses\n"
+            if (this.data.base == "explorers") text += "Explorers base\n"
+            if (this.data.base == "pirates") text += "Pirate base\n"
+            if (this.data.twin) text += "Twin: incoming pulses are replayed by the other Twin\n"
             game.UI.showStarInfoText(text, this);
         })
 
