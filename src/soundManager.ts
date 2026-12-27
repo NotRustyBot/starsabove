@@ -1,5 +1,13 @@
 import { game } from "./game";
-import { sound } from "./util";
+import { Star } from "./star";
+import { clamp, sound } from "./util";
+
+const typeLookup = {
+    "star1": 0,
+    "star2": 1,
+    "star3": 2,
+    "star4": 3,
+}
 
 export class SoundManager {
     music = sound("Constellations");
@@ -21,6 +29,17 @@ export class SoundManager {
         this.play(this.failure);
     }
 
+    success = sound("Level Complete");
+    playSuccess() {
+        this.play(this.success);
+    }
+
+    clanks = [sound("Clank 1"), sound("Clank 2"), sound("Clank 3"), sound("Clank 4")];
+    playClank(star: Star) {
+        this.play(this.clanks[typeLookup[star.data.type]], clamp(star.velocity.length() / 3, 0, 1));
+    }
+
+
     magneticVolume = 0;
     playMagnetic() {
         this.magneticVolume = 1;
@@ -31,12 +50,15 @@ export class SoundManager {
         this.play(this.snap);
     }
 
-    pulse = sound("Pulse Travel 1");
-    playPulse() {
-        this.play(this.pulse);
+    pulses = [sound("Pulse Travel 1"), sound("Pulse Travel 2"), sound("Pulse Travel 3"), sound("Pulse Travel 4")];
+    playPulse(star: Star) {
+        this.play(this.pulses[typeLookup[star.data.type]]);
     }
 
-    private play(sound: Howl) {
+
+    soundVolume = 1;
+    private play(sound: Howl, volume?: number) {
+        sound.volume((volume ?? 1) * this.soundVolume);
         sound.play();
     }
 

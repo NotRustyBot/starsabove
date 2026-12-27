@@ -161,6 +161,7 @@ export class Star {
                             this.container.x -= diff.x;
                             this.container.y -= diff.y;
                             this.velocity.sub(diff);
+                            game.sound.playClank(this);
                         }
                     }
 
@@ -169,6 +170,7 @@ export class Star {
                         this.velocity.x *= -1;
                         this.container.position.x += this.velocity.x;
                         this.velocity.x *= 0.5;
+                        game.sound.playClank(this);
                     }
 
                     if (screenPosition.y > this.floor || screenPosition.y < -game.app.screen.height) {
@@ -176,6 +178,7 @@ export class Star {
                         this.velocity.y *= -1;
                         this.container.position.y += this.velocity.y;
                         this.velocity.y *= 0.5;
+                        game.sound.playClank(this);
                     }
 
                     if (screenPosition.x > game.app.screen.width / 2) this.container.position.x = game.app.screen.width / 2;

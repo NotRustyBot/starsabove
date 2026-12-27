@@ -98,6 +98,7 @@ export class Levels {
 
     endLevel() {
         this.levelDone = true;
+        game.sound.playSuccess();
     }
 
     levelDone = false;
