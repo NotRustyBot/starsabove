@@ -73,6 +73,18 @@ h6 {
   transition: opacity 2.5s;
 }
 
+.highlight-stars {
+  position: absolute;
+  bottom: 0;
+  left: 50vw;
+  width: 100vw;
+  height: 150px;
+  translate: -50% 0;
+  background: radial-gradient(at center bottom, var(--constellation-color) 0%, rgba(0, 0, 0, 0) 50%);
+  transition: opacity 2.5s;
+  opacity: .2;
+}
+
 .corner-button {
   pointer-events: all;
   position: absolute;
@@ -106,6 +118,7 @@ h6 {
 
 .transparent {
   opacity: 0;
+  pointer-events: none;
 }
 
 .star-info-wrapper {
@@ -188,67 +201,94 @@ h6 {
 
 /*leaderboard*/
 
+
+.frosted-panel {
+  background-color: rgba(0, 0, 0, 0.207);
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.189);
+  backdrop-filter: blur(5px);
+}
+
 .nick-query {
   pointer-events: all;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
+  gap: 10px;
   align-items: center;
-  width: 250px;
-  height: 120px;
-  background-color: #ffffff11;
-  backdrop-filter: blur(5px);
+  width: 350px;
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%);
-  border-radius: 20px;
-  border: solid 3px #00000055;
+  left: 50vw;
+  top: 50vh;
+  padding: 30px;
+  translate: -50% -50%;
+
+  font-size: 16px;
+  transition: opacity 3s;
+}
+
+.nick-query h1 {
+  text-align: center;
+  font-size: 24px;
 }
 
 .nick-query input {
   user-select: none;
-  font-family: "Exo 2", sans-serif;
+  font-family: "Montserrat", "Verdana", sans-serif;
   font-size: 24px;
   width: 80%;
   text-align: center;
   color: white;
   outline: none;
-  background: #ffffff11;
+  background: #0000006a;
   border-radius: 0;
+  padding: 8px;
   border: none;
-  border-left: #f005 solid 5px;
+  border-bottom: rgba(255, 255, 255, 0.234) solid 2px;
+  border-radius: 5px;
+  font-weight: bold;
 }
 
 .nick-query input.good {
-  border-left: #0f05 solid 5px;
+  border-bottom: rgba(46, 240, 153, 0.523) solid 2px;
 }
 
 .nick-query button {
+  font-size: 16px;
   user-select: none;
-  font-family: "Exo 2", sans-serif;
+  font-family: "Montserrat", "Verdana", sans-serif;
   text-align: center;
-  background: #555555;
+  background: #000000aa;
   outline: none;
-  border-radius: 0;
-  border: none;
+  border-radius: 5px;
+  border: 2px solid transparent;
   transition: 300ms;
+  padding: 8px;
+  color: white;
+}
+
+.nick-query button.preselect {
+  border: 2px solid rgba(255, 255, 255, 0.189);
 }
 
 .nick-query button:hover {
-  background: #fff;
-  box-shadow: 0 0 5px 3px #fff3;
+  background: #191919a4;
+  border: 2px solid rgba(255, 255, 255, 0.31);
   cursor: pointer;
 }
 
+
+
 .nick-query button:active {
-  background: #fff;
-  box-shadow: 0 0 5px 5px #ffff;
+  background: #191919a4;
+  border: 2px solid rgba(255, 255, 255, 0.189);
   cursor: pointer;
 }
 
 .nick-query-hint {
-  font-size: 10px;
+  font-size: 16px;
+  opacity: 50%;
+  margin-top: 20px;
+  text-align: center;
 }
 
 .nick-query-error {
