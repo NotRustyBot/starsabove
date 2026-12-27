@@ -6,8 +6,8 @@ import { ScoreElement } from "./ui/scoreElement";
 import { createElement } from "./tsxFactory";
 import { StarInfoElement } from "./ui/starInfo";
 import { Star } from "./star";
-
-
+import { ConstellationInfo } from "./ui/constellationInfo";
+import { Constellation } from "./constellation";
 
 export class UI {
 
@@ -19,10 +19,9 @@ export class UI {
     retry: Sprite;
     next: Sprite;
 
-    levelName: Text;
-
     scoreElement: ScoreElement;
     starInfoElement: StarInfoElement;
+    constellationElement: ConstellationInfo;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -31,6 +30,7 @@ export class UI {
         document.body.appendChild(this.rootElement);
         this.scoreElement = new ScoreElement(this.rootElement)
         this.starInfoElement = new StarInfoElement(this.rootElement)
+        this.constellationElement = new ConstellationInfo(this.rootElement)
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
@@ -54,10 +54,6 @@ export class UI {
             }
         });
 
-
-        this.levelName = new Text({ text: "0", style: { fill: 0xffffff } });
-        this.container.addChild(this.levelName);
-        game.uiContainer.addChild(this.levelName);
 
 
         this.exploCombatText = new Text({ text: "0", style: { fill: 0x9999ff } });
@@ -112,15 +108,9 @@ export class UI {
     }
 
 
-    showLevelName(text: string) {
-        this.levelName.text = text;
-        this.levelName.visible = true;
+    showLevelName(constellation: Constellation) {
+        this.constellationElement.set(constellation);
     }
-
-    hideLevelName() {
-        this.levelName.visible = false;
-    }
-
 
     infoClaimToken?: object;
     showStarInfoText(star: Star) {
@@ -135,8 +125,6 @@ export class UI {
     }
 
     update() {
-        this.levelName.position.set(game.app.screen.width / 2, 0);
-
         for (const particle of this.particles) {
             if (particle.age < 2) {
                 particle.age += game.dt;

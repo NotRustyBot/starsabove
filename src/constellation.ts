@@ -29,7 +29,7 @@ export class Constellation {
     data: ConstellationData;
     constructor(data: ConstellationData) {
         this.data = data;
-        game.UI.showLevelName(data.name);
+        game.UI.showLevelName(this);
         game.constellationContainer.addChild(this.container);
         this.container.addChild(this.graphics);
 
