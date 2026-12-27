@@ -11,6 +11,7 @@ import { Constellation } from "./constellation";
 import { NickQueryElement } from "./ui/nickQueryElement";
 import { VolumeButton } from "./ui/volumeButton";
 import { LeaderboardElement } from "./ui/leaderboardElement";
+import { CornerButton } from "./ui/cornerButton";
 
 
 export class UI {
@@ -18,8 +19,6 @@ export class UI {
     particles = new Array<ScoreParticle>();
     container = new Container();
     score = 0;
-    retry: Sprite;
-    next: Sprite;
 
     scoreElement: ScoreElement;
     muteButton: VolumeButton;
@@ -28,6 +27,9 @@ export class UI {
     constellationElement: ConstellationInfo;
     nickQueryElement: NickQueryElement;
     leaderboardElement: LeaderboardElement;
+    continueButton: CornerButton;
+    restartButton: CornerButton;
+    highlightNext: HTMLDivElement;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -41,24 +43,16 @@ export class UI {
         this.musicButton = new VolumeButton("music", this.rootElement);
         this.nickQueryElement = new NickQueryElement(this.rootElement);
         this.leaderboardElement = new LeaderboardElement(this.rootElement);
-
-        this.retry = new Sprite(asset("retry"));
-        this.next = new Sprite(asset("next"));
-        game.uiContainer.addChild(this.retry);
-        game.uiContainer.addChild(this.next);
-        this.retry.interactive = true;
-        this.next.interactive = true;
-
-        this.retry.y = game.app.screen.height - this.retry.height;
-
-        this.next.y = game.app.screen.height - this.next.height;
-        this.next.x = game.app.screen.width - this.next.width;
-
-        this.retry.addEventListener("pointerdown", () => {
+        this.highlightNext = <div class="highlight-next transparent"></div>
+        this.rootElement.appendChild(this.highlightNext);
+        this.restartButton = new CornerButton("restart-button", this.rootElement);
+        this.continueButton = new CornerButton("continue-button", this.rootElement);
+        this.hideNext();
+        this.restartButton.element.addEventListener("pointerdown", () => {
             game.levels.retry();
         });
 
-        this.next.addEventListener("pointerdown", () => {
+        this.continueButton.element.addEventListener("pointerdown", () => {
             if (game.levels.levelDone) {
                 game.levels.confirmEndLevel();
             }
@@ -138,8 +132,17 @@ export class UI {
         this.leaderboardElement.fetchAndShow(level);
     }
 
-    hideLeaderboard(){
+    hideLeaderboard() {
         this.leaderboardElement.hide();
+    }
+
+    showNext() {
+        this.continueButton.element.classList.remove("transparent");
+        this.highlightNext.classList.remove("transparent");
+    }
+    hideNext() {
+        this.continueButton.element.classList.add("transparent");
+        this.highlightNext.classList.add("transparent");
     }
 
     update() {

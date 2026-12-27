@@ -1,8 +1,8 @@
 .volume-button-container {
   pointer-events: all;
   position: absolute;
-  top: 0;
-  right: 0;
+  top: var(--edge-padding);
+  right: var(--edge-padding);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -10,7 +10,7 @@
 }
 
 .volume-button-container.music {
-  right: 50px;
+  right: calc(var(--edge-padding) + 50px);
 }
 
 .volume-slider-container {
