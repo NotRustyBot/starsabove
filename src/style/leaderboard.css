@@ -58,3 +58,16 @@
     opacity: 0;
     display:initial !important;
 }
+
+.leaderboard-status {
+    animation: pulse-opacity 1s alternate-reverse infinite;
+}
+
+@keyframes pulse-opacity {
+    from {
+        opacity: .3;
+    }
+    to {
+        opacity: .5;
+    }
+}
