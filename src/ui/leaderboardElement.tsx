@@ -1,3 +1,4 @@
+import { game } from "../game";
 import { LeaderboardService } from "../leaderboard";
 import { createElement } from "../tsxFactory";
 
@@ -31,8 +32,15 @@ export class LeaderboardElement {
             return;
         }
 
+        if (game.nickname && !data.scores.find(e => e.nick == game.nickname)) {
+            const nickData = await LeaderboardService.getNick(game.nickname, level) as { score: number, rank: number, updatedAt: string };
+            if ("rank" in nickData) data.scores.push({ ...nickData, nick: game.nickname });
+
+        }
+
         const rows = data.scores.map((entry) => (
-            <div class="leaderboard-row">
+
+            <div class={"leaderboard-row" + (game.nickname == entry.nick ? " my-row" : "")}>
                 <span class="leaderboard-rank">{`${entry.rank}`}</span>
                 <span class="leaderboard-nick">{entry.nick}</span>
                 <span class="leaderboard-score">{String(entry.score)}</span>

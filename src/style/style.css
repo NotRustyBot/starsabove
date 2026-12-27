@@ -103,13 +103,13 @@ h6 {
 .corner-button.restart-button {
   left: var(--edge-padding);
   bottom: var(--edge-padding);
-  background-image: url(img/restart-icon.png);
+  background-image: url(/img/restart-icon.png);
 }
 
 .corner-button.continue-button {
   right: var(--edge-padding);
   bottom: var(--edge-padding);
-  background-image: url(img/continue-icon.png);
+  background-image: url(/img/continue-icon.png);
 }
 
 .hidden {
