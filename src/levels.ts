@@ -131,8 +131,8 @@ export class Levels {
             const hsv = HColor.Lerp(this.lastColor, this.nextColor, t);
             this.setBGColor(hsv.ToHSV());
 
-            game.skyboxContainer.scale.set(mapZoom(1-t));
-            game.bgContainer.scale.set(mapZoom(1-t) * 0.7 + 0.8);
+            game.skyboxContainer.scale.set(mapZoom(1 - t));
+            game.bgContainer.scale.set(mapZoom(1 - t) * 0.7 + 0.8);
             this.cam.set(Vector.lerp(this.previousCam, campath[this.levelIndex], animateTranslation(t)));
             if (this.animationTicks > limit) {
                 this.previousCam.set(campath[this.levelIndex]);
@@ -172,7 +172,11 @@ export class Levels {
         if (this.levelIndex == 1 && !game.nickname) {
             game.UI.showLeaderboard(board)
             game.UI.showNickQuery((nick) => {
-                if (nick) game.UI.showLeaderboard(board)
+                if (nick) {
+                    LeaderboardService.postScore(game.UI.score, nick, board).then(() => {
+                        game.UI.showLeaderboard(board);
+                    });
+                }
             });
         }
 
@@ -190,6 +194,7 @@ export class Levels {
     levelDone = false;
 
     confirmEndLevel() {
+        game.UI.hideLeaderboard();
         if (this.animationPhase == AnimationPhase.lookingAtMap) {
             this.animationPhase = AnimationPhase.lookAtLevel;
             this.animationTicks = 0;
