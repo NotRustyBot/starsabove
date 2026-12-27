@@ -168,7 +168,7 @@ export class Levels {
     endLevel() {
         this.levelDone = true;
         game.sound.playSuccess();
-        let board = "stars-above-" + (levels[this.levelIndex].name).toLowerCase().replaceAll(" ","-");
+        let board = "stars-above-" + (levels[this.levelIndex].name).toLowerCase();
 
         if (this.levelIndex == 1 && !game.nickname) {
             game.UI.showLeaderboard(board)

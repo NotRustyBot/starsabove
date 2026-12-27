@@ -52,17 +52,17 @@
 }
 
 .volume-button-container.sound .volume-icon {
-  background-image: url(../img/sound-icon.png);
+  background-image: url(img/sound-icon.png);
 }
 
 .volume-button-container.sound .volume-icon.muted {
-  background-image: url(../img/sound-icon-muted.png);
+  background-image: url(img/sound-icon-muted.png);
 }
 
 .volume-button-container.music .volume-icon {
-  background-image: url(../img/music-icon.png);
+  background-image: url(img/music-icon.png);
 }
 
 .volume-button-container.music .volume-icon.muted {
-  background-image: url(../img/music-icon-muted.png);
+  background-image: url(img/music-icon-muted.png);
 }
