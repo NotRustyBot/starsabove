@@ -27,7 +27,7 @@ export class Game {
 
     set nickname(value: string | undefined) {
         this._nickname = value;
-        localStorage.setItem("nickname", value!);
+        if (value) localStorage.setItem("nickname", value!);
     }
 
     get nickname(): string | undefined {
