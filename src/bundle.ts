@@ -33,6 +33,14 @@ const bundle = {
       src: "./img/retry.png"
     },
     {
+      alias: "sound-icon-muted",
+      src: "./img/sound-icon-muted.png"
+    },
+    {
+      alias: "sound-icon",
+      src: "./img/sound-icon.png"
+    },
+    {
       alias: "star1",
       src: "./img/star1.png"
     },
