@@ -5,6 +5,7 @@ import { asset } from "./util";
 import { ScoreElement } from "./ui/scoreElement";
 import { createElement } from "./tsxFactory";
 import { StarInfoElement } from "./ui/starInfo";
+import { Star } from "./star";
 
 
 
@@ -120,12 +121,17 @@ export class UI {
         this.levelName.visible = false;
     }
 
+
     infoClaimToken?: object;
-    showStarInfoText(text: string, ct: object) {
+    showStarInfoText(star: Star) {
+        this.infoClaimToken = star;
+        this.starInfoElement.setInfo(star);
     }
 
-    hideStarInfoText(ct: object) {
-        if (ct == this.infoClaimToken) this.starInfoText.visible = false;
+    hideStarInfoText(star: Star) {
+        if(star == this.infoClaimToken){
+            this.starInfoElement.hideInfo();
+        }
     }
 
     update() {
@@ -143,6 +149,8 @@ export class UI {
                 particle.text.visible = false;
             }
         }
+
+        this.starInfoElement.update();
     }
 
     setCombat(totalExploPower: number, totalPiratePower: number) {

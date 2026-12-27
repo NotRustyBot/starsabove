@@ -46,6 +46,64 @@ body {
   }
 }
 
+.hidden {
+  display: none !important;
+}
+
+.star-info-wrapper {
+  position: absolute;
+}
+
 .star-info {
-  
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  padding-bottom: 10px;
+  padding-right: 10px;
+  max-width: 200px;
+  width: max-content;
+  bottom: 0;
+  right: 0;
+}
+
+.star-info::after {
+  content: '';
+  transform: translate(20px, 10px);
+  height: 50px;
+  width: calc(100% - 50px);
+  border-left: 1px solid white;
+  border-bottom: 1px solid white;
+
+}
+
+.star-info-name {
+  font-weight: bold;
+}
+
+.star-info-power {
+  color: #ffffff;
+}
+
+.star-info-joy {
+  color: #ffff99;
+}
+
+.star-info-hope {
+  color: #ccddcc;
+}
+
+.star-info-lonely {
+  color: #99aaff;
+}
+
+.star-info-regret {
+  color: #ff9999;
+}
+
+.star-info-explorers {
+  color: #9999ff;
+}
+
+.star-info-pirate {
+  color: #ffaa00;
 }
