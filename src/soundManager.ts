@@ -77,7 +77,7 @@ export class SoundManager {
 
         if (this.magneticVolume > 0) {
             this.magneticVolume -= game.dt * 3;
-            this.magnetic.volume(this.magneticVolume);
+            this.magnetic.volume(this.magneticVolume * this.soundVolume);
         } else {
             this.magneticVolume = 0;
             this.magnetic.volume(0);

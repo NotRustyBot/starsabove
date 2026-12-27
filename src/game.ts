@@ -61,12 +61,14 @@ export class Game {
         });
 
 
-        document.addEventListener("keydown", (e) => {
-            if (e.code == "Space") {
-                game.levels.endLevel();
-                game.levels.confirmEndLevel();
-            }
-        });
+        if (import.meta.env.MODE == "development"){
+            document.addEventListener("keydown", (e) => {
+                if (e.code == "Space") {
+                    game.levels.endLevel();
+                    game.levels.confirmEndLevel();
+                }
+            });
+        }
 
         this.nickname = localStorage.getItem("nickname") ?? undefined;
     }

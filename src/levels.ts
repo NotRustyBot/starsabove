@@ -74,7 +74,7 @@ export class Levels {
     completedLevels = new Array<CompletedLevelData>();
 
     animationTicks = 0;
-    animationPhase: AnimationPhase = AnimationPhase.idle;
+animationPhase: AnimationPhase = AnimationPhase.idle;
     oldPos = new Vector();
 
     cam = new Vector();
@@ -85,7 +85,7 @@ export class Levels {
 
 
     update() {
-        this.animationTicks += game.dt * 10;
+        this.animationTicks += game.dt;
         const limit = 2;
 
         let t = this.animationTicks / limit;
