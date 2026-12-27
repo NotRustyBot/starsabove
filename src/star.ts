@@ -76,6 +76,7 @@ export class Star {
         this.repeater = new Sprite(asset("repeater"));
         this.repeater.visible = this.data.repeater ?? false;
         this.repeater.anchor.set(0.5);
+        this.repeater.scale.set(0.5);
         this.container.addChild(this.repeater);
 
 
@@ -183,7 +184,7 @@ export class Star {
         }
 
 
-        this.repeater.rotation = game.animationFs * 10;
+        this.repeater.rotation = game.animationFs * 0.5;
 
         const t = game.animationFs + this.offseti;
         if (pull) {
