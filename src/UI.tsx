@@ -9,6 +9,7 @@ import { Star } from "./star";
 import { ConstellationInfo } from "./ui/constellationInfo";
 import { Constellation } from "./constellation";
 import { SoundButton } from "./ui/soundButton";
+import { NickQueryElement } from "./ui/nickQueryElement";
 
 
 
@@ -26,6 +27,7 @@ export class UI {
     muteButton: SoundButton;
     starInfoElement: StarInfoElement;
     constellationElement: ConstellationInfo;
+    nickQueryElement: NickQueryElement;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -36,6 +38,7 @@ export class UI {
         this.starInfoElement = new StarInfoElement(this.rootElement)
         this.constellationElement = new ConstellationInfo(this.rootElement)
         this.muteButton = new SoundButton(this.rootElement);
+        this.nickQueryElement = new NickQueryElement(this.rootElement);
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
@@ -137,6 +140,10 @@ export class UI {
         if (star == this.infoClaimToken) {
             this.starInfoElement.hideInfo();
         }
+    }
+
+    showNickQuery(){
+        this.nickQueryElement.open();
     }
 
     update() {
