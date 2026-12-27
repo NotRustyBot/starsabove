@@ -1,0 +1,68 @@
+.volume-button-container {
+  pointer-events: all;
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 50px;
+}
+
+.volume-button-container.music {
+  right: 50px;
+}
+
+.volume-slider-container {
+  width: 50px;
+  height: 100px;
+  align-items: center;
+  justify-content: center;
+  display: none;
+}
+
+.volume-button-container:hover .volume-slider-container {
+  display: flex;
+}
+
+.volume-slider {
+  width: 100px;
+  height: 50px;
+  transform-origin: center center;
+  margin-top: 0;
+  rotate: -90deg;
+  accent-color: #ffffff;
+}
+
+.volume-button {
+  padding: 5px;
+  background-color: transparent;
+  border: none;
+  transition: scale 200ms;
+}
+
+.volume-button:hover {
+  scale: 1.2;
+}
+
+.volume-icon {
+  width: 48px;
+  height: 48px;
+  background-size: cover;
+}
+
+.volume-button-container.sound .volume-icon {
+  background-image: url(img/sound-icon.png);
+}
+
+.volume-button-container.sound .volume-icon.muted {
+  background-image: url(img/sound-icon-muted.png);
+}
+
+.volume-button-container.music .volume-icon {
+  background-image: url(img/music-icon.png);
+}
+
+.volume-button-container.music .volume-icon.muted {
+  background-image: url(img/music-icon-muted.png);
+}
