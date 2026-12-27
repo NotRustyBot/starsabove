@@ -21,8 +21,8 @@ const bundle_sound = {
       src: "./audio/Clank 4.ogg"
     },
     {
-      alias: "Constellations",
-      src: "./audio/Constellations.mp3"
+      alias: "Constellations [smooth loop fix]",
+      src: "./audio/Constellations [smooth loop fix].ogg"
     },
     {
       alias: "hihat_closed01",

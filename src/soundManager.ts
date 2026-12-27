@@ -10,7 +10,7 @@ const typeLookup = {
 }
 
 export class SoundManager {
-    music = sound("Constellations");
+    music = sound("Constellations [smooth loop fix]");
     magnetic = sound("Pixie dust magnetic tug 1");
     constructor() {
         let seek = parseFloat(localStorage.getItem("seek") ?? "");
