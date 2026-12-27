@@ -19,6 +19,31 @@ body {
   color: white;
 }
 
+.sound-button {
+  pointer-events: all;
+  position: absolute;
+  padding:5px;
+  top: 0;
+  right: 0;
+  background-color:transparent;
+  border:none;
+  transition: scale 200ms;
+}
+
+.sound-button:hover {
+  scale: 1.2;
+}
+
+.sound-icon {
+  width: 48px;
+  height: 48px;
+  background-image: url(img/sound-icon.png);
+  background-size: cover;
+}
+
+.sound-icon.muted {
+  background-image: url(img/sound-icon-muted.png);
+}
 
 .score {
   position: absolute;

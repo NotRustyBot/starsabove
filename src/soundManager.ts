@@ -24,6 +24,17 @@ export class SoundManager {
         this.magnetic.volume(0);
     }
 
+    private _muted = false;
+    soundVolume = 1;
+
+    set muted(value: boolean) {
+        this._muted = value;
+        this.music.mute(value);
+        this.magnetic.mute(value);
+        this.failure.mute(value);
+        this.success.mute(value);
+    }
+
     failure = sound("Level Failure");
     playFailure() {
         this.play(this.failure);
@@ -56,9 +67,8 @@ export class SoundManager {
     }
 
 
-    soundVolume = 1;
     private play(sound: Howl, volume?: number) {
-        sound.volume((volume ?? 1) * this.soundVolume);
+        sound.volume((volume ?? 1) * this.soundVolume * (this._muted ? 0 : 1));
         sound.play();
     }
 

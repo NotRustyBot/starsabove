@@ -103,7 +103,7 @@ export class Constellation {
             this.graphics.moveTo(pos1.x, pos1.y);
             this.graphics.lineTo(pos2.x, pos2.y);
 
-            this.graphics.stroke({ width: 0.5, color: 0xffffff });
+            this.graphics.stroke({ width: 1.5, color: 0xffffff });
         }
 
         this.graphics.filters = [new AlphaFilter({ alpha: 0.25 })];

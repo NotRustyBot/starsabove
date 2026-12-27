@@ -8,6 +8,9 @@ import { StarInfoElement } from "./ui/starInfo";
 import { Star } from "./star";
 import { ConstellationInfo } from "./ui/constellationInfo";
 import { Constellation } from "./constellation";
+import { SoundButton } from "./ui/soundButton";
+
+
 
 export class UI {
 
@@ -20,6 +23,7 @@ export class UI {
     next: Sprite;
 
     scoreElement: ScoreElement;
+    muteButton: SoundButton;
     starInfoElement: StarInfoElement;
     constellationElement: ConstellationInfo;
 
@@ -31,6 +35,7 @@ export class UI {
         this.scoreElement = new ScoreElement(this.rootElement)
         this.starInfoElement = new StarInfoElement(this.rootElement)
         this.constellationElement = new ConstellationInfo(this.rootElement)
+        this.muteButton = new SoundButton(this.rootElement);
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
