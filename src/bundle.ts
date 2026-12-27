@@ -13,6 +13,10 @@ const bundle = {
       src: "./img/flag.png"
     },
     {
+      alias: "glow",
+      src: "./img/glow.png"
+    },
+    {
       alias: "nebula",
       src: "./img/nebula.png"
     },
@@ -41,6 +45,18 @@ const bundle = {
       src: "./img/sound-icon.png"
     },
     {
+      alias: "star-hole",
+      src: "./img/star-hole.png"
+    },
+    {
+      alias: "star-neutron",
+      src: "./img/star-neutron.png"
+    },
+    {
+      alias: "star-twin",
+      src: "./img/star-twin.png"
+    },
+    {
       alias: "star1",
       src: "./img/star1.png"
     },
@@ -57,9 +73,13 @@ const bundle = {
       src: "./img/star4.png"
     },
     {
-      alias: "twin",
-      src: "./img/star-twin.png"
+      alias: "streaks",
+      src: "./img/streaks.png"
     },
+    {
+      alias: "twin",
+      src: "./img/twin.png"
+    }
   ]
 } as const;
 
