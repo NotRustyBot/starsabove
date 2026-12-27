@@ -11,6 +11,7 @@ import { BonusType } from "./bonus";
 import { asset } from "./util";
 
 
+import { LeaderboardService } from "./leaderboard";
 
 export const random = new Random();
 export let game: Game;
@@ -26,6 +27,17 @@ export class Game {
     constellation!: Constellation;
     stars = new Set<Star>();
     pulses = new Set<Pulse>();
+
+    set nickname(value: string | undefined) {
+        this._nickname = value;
+        localStorage.setItem("nickname", value!);
+    }
+
+    get nickname(): string | undefined {
+        return this._nickname;
+    }
+
+    private _nickname?: string;
 
     public get dt(): number {
         return this.app.ticker.deltaMS / 1000;
@@ -58,6 +70,8 @@ export class Game {
                 game.levels.confirmEndLevel();
             }
         });
+
+        this.nickname = localStorage.getItem("nickname") ?? undefined;
     }
 
     mouse = new Vector();
@@ -86,10 +100,11 @@ export class Game {
         new Star({ x: -50, y: 50, type: StarType.one, name: "Ash" });
         new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle" });
 
-
         for (let index = 0; index < 0; index++) {
             new Star({ x: -50, y: 50, type: StarType.one, name: "Test " + index });
         }
+
+        this.UI.showLeaderboard("stars-above-chameleon");
     }
 
 
@@ -115,6 +130,7 @@ export class Game {
         this.UI.update();
         this.sound.update();
     }
+
     draw() {
         this.constellation?.draw();
     }

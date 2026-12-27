@@ -119,6 +119,12 @@ export class Levels {
     endLevel() {
         this.levelDone = true;
         game.sound.playSuccess();
+
+        if (this.levelIndex == 1 && !game.nickname) game.UI.showNickQuery(()=>{});
+
+        if (this.levelIndex > 1) {
+            game.UI.showLeaderboard("stars-above-chameleon");
+        }
     }
 
     levelDone = false;

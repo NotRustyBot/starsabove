@@ -92,6 +92,9 @@ export class Star {
         this.aura.scale.set(0.5);
         this.container.addChild(this.aura);
 
+        if(this.data.name == "Hydrus"){
+            this.sprite.tint = 0xffee99;
+        }
 
 
         if (this.data.base) {
