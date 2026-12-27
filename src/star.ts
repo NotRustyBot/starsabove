@@ -217,7 +217,7 @@ export class Star {
             this.sprite.rotation = Math.sin(t * 50) * 0.05;
         } else {
             this.sprite.rotation = Math.sin(t * 3) * 0.1;
-            this.sprite.scale.set(Math.sin(t * 10) * 0.05 + 1);
+            this.sprite.scale.set(Math.sin(t * 10) * 0.05 + 0.9);
         }
 
         if (this.data.name == "Pearl") {
