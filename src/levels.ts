@@ -4,7 +4,6 @@ import { game } from "./game";
 import hydrus from "./map/hydrus.json";
 import chameleon from "./map/chameleon.json";
 import crane from "./map/crane.json";
-import crux from "./map/crux.json";
 import giraffe from "./map/giraffe.json";
 import sails from "./map/sails.json";
 import eagle from "./map/eagle.json";
@@ -41,7 +40,6 @@ const levels = [
     hydrus,
     chameleon,
     crane,
-    crux,
     giraffe,
     sails,
     eagle,

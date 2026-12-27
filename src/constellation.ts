@@ -1,20 +1,12 @@
-import { AlphaFilter, Container, DashLineShader, Graphics, Matrix, Rectangle, RenderTexture, SmoothGraphics, Sprite } from "pixi.js"
-import { Vector, Vectorlike } from "./vector"
+import { AlphaFilter, Container, Matrix, Rectangle, RenderTexture, SmoothGraphics } from "pixi.js"
+import { Vector } from "./vector"
 import { game } from "./game";
 import { CombatStatus, Star, StarData } from "./star";
-import { asset, createEasing } from "./util";
-
-export enum NebulaType {
-    joy = "joy",
-    regret = "regret",
-    lonely = "lonely",
-    hope = "hope",
-}
 
 export type ConstellationData = {
     name: string,
     score?: number,
-    nodes: Record<string, { x: number, y: number, type?: string, nebula?: NebulaType }>,
+    nodes: Record<string, StarData>,
     edges: Array<{ start: string, end: string }>,
 }
 
@@ -82,14 +74,6 @@ export class Constellation {
                 star.slotInto(slot);
                 slot.natural = true;
                 six++;
-            }
-
-            if (pos.nebula) {
-                const sprite = new Sprite(asset("nebula"));
-                sprite.position.set(slot.position.x, slot.position.y);
-                this.container.addChild(sprite);
-                sprite.anchor.set(0.5);
-                slot.nebula = pos.nebula;
             }
         }
 
@@ -164,9 +148,6 @@ export class Constellation {
                     slot.star.destroy();
                 }
 
-                if (!reset && slot.nebula) {
-                    slot.star!.applyNebula(slot.nebula);
-                }
 
                 slot.star.slot = undefined;
                 slot.star = undefined;
@@ -199,5 +180,4 @@ export class Slot {
     nears = new Set<Slot>();
     natural = false;
     star?: Star;
-    nebula?: NebulaType;
 }

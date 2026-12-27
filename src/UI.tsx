@@ -88,7 +88,22 @@ export class UI {
         }
     }
 
-    add(score: number, sourceInfo?: {
+    showMessage(message: {
+        text: string,
+        position: Vectorlike
+        color?: number,
+    }) {
+        const color = message.color ?? 0xffffff;
+        this.scoreElement.score = this.score;
+        const particle = this.emitText();
+        particle.age = 0;
+        particle.text.visible = true;
+        particle.text.position.set(message.position.x, message.position.y - 50);
+        particle.text.text = message.text
+        particle.text.style.fill = color;
+    }
+
+    addScore(score: number, sourceInfo?: {
         name?: string,
         color?: number,
         position?: Vectorlike
@@ -96,12 +111,7 @@ export class UI {
         this.score += score;
         this.scoreElement.score = this.score;
         if (sourceInfo && sourceInfo.position) {
-            const particle = this.emitText();
-            particle.age = 0;
-            particle.text.visible = true;
-            particle.text.position.set(sourceInfo.position.x, sourceInfo.position.y - 50);
-            particle.text.text = `${score} ${sourceInfo.name ?? ""}`
-            particle.text.style.fill = sourceInfo.color ?? 0xffffff;
+            this.showMessage({text: `${score} ${sourceInfo.name ?? ""}`, position: sourceInfo.position, color: sourceInfo.color});
         }
     }
 
@@ -124,7 +134,7 @@ export class UI {
     }
 
     hideStarInfoText(star: Star) {
-        if(star == this.infoClaimToken){
+        if (star == this.infoClaimToken) {
             this.starInfoElement.hideInfo();
         }
     }

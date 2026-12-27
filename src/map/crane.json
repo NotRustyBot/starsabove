@@ -4,7 +4,10 @@
         "0": {
             "x": 375,
             "y": -400,
-            "type": "star1"
+            "type": "star1",
+            "bonus": [
+                "doubleIncoming"
+            ]
         },
         "1": {
             "x": 227.868,
@@ -18,7 +21,9 @@
             "x": -151.365,
             "y": 114.874,
             "type": "star1",
-            "repeater": true
+            "bonus": [
+                "repeater"
+            ]
         },
         "4": {
             "x": -196.682,

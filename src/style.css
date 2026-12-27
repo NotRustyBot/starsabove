@@ -22,11 +22,11 @@ body {
 .sound-button {
   pointer-events: all;
   position: absolute;
-  padding:5px;
+  padding: 5px;
   top: 0;
   right: 0;
-  background-color:transparent;
-  border:none;
+  background-color: transparent;
+  border: none;
   transition: scale 200ms;
 }
 
@@ -91,6 +91,11 @@ body {
   right: 0;
 }
 
+.star-info-wrapper.high .star-info {
+  bottom: unset;
+  top: 0;
+}
+
 .star-info::after {
   content: '';
   transform: translate(20px, 10px);
@@ -98,7 +103,24 @@ body {
   width: calc(100% - 50px);
   border-left: 1px solid white;
   border-bottom: 1px solid white;
+}
 
+.star-info-wrapper.high .star-info::before {
+  content: '';
+  transform: translate(20px, -10px);
+  height: 50px;
+  width: calc(100% - 50px);
+  border-left: 1px solid white;
+  border-top: 1px solid white;
+}
+
+.star-info-wrapper.high .star-info::after {
+  content: unset;
+}
+
+
+.star-info b {
+  margin-top: 5px;
 }
 
 .star-info-name {
@@ -109,21 +131,6 @@ body {
   color: #ffffff;
 }
 
-.star-info-joy {
-  color: #ffff99;
-}
-
-.star-info-hope {
-  color: #ccddcc;
-}
-
-.star-info-lonely {
-  color: #99aaff;
-}
-
-.star-info-regret {
-  color: #ff9999;
-}
 
 .star-info-explorers {
   color: #9999ff;
