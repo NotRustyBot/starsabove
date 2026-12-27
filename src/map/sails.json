@@ -1,5 +1,6 @@
 {
     "name":"Sails",
+    "color": "#aabbff",
     "nodes": {
         "0": {
             "x": 75,

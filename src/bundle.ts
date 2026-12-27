@@ -79,6 +79,10 @@ const bundle = {
     {
       alias: "twin",
       src: "./img/twin.png"
+    },
+    {
+      alias: "bg",
+      src: "./img/bg_dark.png"
     }
   ]
 } as const;

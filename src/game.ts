@@ -1,4 +1,4 @@
-import { Container, type Application } from "pixi.js";
+import { ColorMatrixFilter, Container, Sprite, TilingSprite, type Application } from "pixi.js";
 import { Random } from "random";
 import { Star, StarType } from "./star";
 import { Vector, Vectorlike } from "./vector";
@@ -8,6 +8,7 @@ import { UI } from "./UI";
 import { Levels } from "./levels";
 import { SoundManager } from "./soundManager";
 import { BonusType } from "./bonus";
+import { asset } from "./util";
 
 
 
@@ -19,6 +20,7 @@ export class Game {
     worldContainer = new Container();
     constellationContainer = new Container();
     skyboxContainer = new Container();
+    bgContainer = new Container();
     worldUiContainer = new Container();
     uiContainer = new Container();
     constellation!: Constellation;
@@ -51,7 +53,7 @@ export class Game {
 
 
         document.addEventListener("keydown", (e) => {
-            if(e.code == "Space"){
+            if (e.code == "Space") {
                 game.levels.endLevel();
                 game.levels.confirmEndLevel();
             }
@@ -65,10 +67,14 @@ export class Game {
     UI!: UI;
     levels!: Levels;
     sound = new SoundManager();
+    bgFilter = new ColorMatrixFilter();
 
     init() {
         this.UI = new UI();
         this.app.stage.addChild(this.worldContainer);
+        this.worldContainer.addChild(this.bgContainer);
+        this.bgContainer.addChild(new TilingSprite({ texture: asset("bg"), width: 4000, height: 4000, x: -2000, y: -2000 }));
+        this.bgContainer.filters = [this.bgFilter];
         this.worldContainer.addChild(this.skyboxContainer);
         this.worldContainer.addChild(this.constellationContainer);
         this.worldContainer.addChild(this.worldUiContainer);

@@ -1,5 +1,6 @@
 {
     "name": "Chameleon",
+    "color": "#ff0000",
     "nodes": {
         "0": {
             "x": -525,

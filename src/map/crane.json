@@ -1,5 +1,6 @@
 {
     "name": "Crane",
+    "color": "#a99e40",
     "nodes": {
         "0": {
             "x": 375,

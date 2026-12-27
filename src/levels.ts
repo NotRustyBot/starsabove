@@ -1,4 +1,4 @@
-import { Sprite, Texture } from "pixi.js";
+import { ColorMatrixFilter, Sprite, Texture } from "pixi.js";
 import { Constellation, ConstellationData } from "./constellation";
 import { game } from "./game";
 import hydrus from "./map/hydrus.json";
@@ -15,6 +15,7 @@ import ursa from "./map/ursa.json";
 import campath from "./map/campath.json";
 import { Vector } from "./vector";
 import { createEasing } from "./util";
+import { HColor, HSV } from "./color";
 
 
 const animateZoom = createEasing({
@@ -57,7 +58,7 @@ enum AnimationPhase {
 export class Levels {
     levelIndex = 0;
     constructor() {
-        game.constellation = new Constellation(levels[this.levelIndex] as unknown as ConstellationData);
+        this.spawnLevel();
     }
 
     completedLevels = new Array<CompletedLevelData>();
@@ -68,14 +69,23 @@ export class Levels {
 
     cam = new Vector();
 
+    lastColor = new HColor();
+    nextColor = new HColor();
+
     update() {
         this.animationTicks += game.dt;
         const limit = 2;
 
         let t = this.animationTicks / limit;
 
+
         if (this.animationPhase == AnimationPhase.animating) {
+
+            const hsv = HColor.Lerp(this.lastColor, this.nextColor, t);
+            this.setBGColor(hsv.ToHSV());
+
             game.skyboxContainer.scale.set(animateZoom(t));
+            game.bgContainer.scale.set(animateZoom(t) * 0.7 + 0.8);
             this.cam.set(Vector.lerp(campath[this.levelIndex - 1], campath[this.levelIndex], animateTranslation(t)));
             if (this.animationTicks > limit) {
                 this.animationPhase = AnimationPhase.idle;
@@ -87,11 +97,23 @@ export class Levels {
 
         game.skyboxContainer.x = (-this.cam.x) * game.skyboxContainer.scale.x + game.app.screen.width / 2;
         game.skyboxContainer.y = (-this.cam.y) * game.skyboxContainer.scale.x + game.app.screen.height / 2;
+
+        game.bgContainer.x = (-this.cam.x * 0.2) * game.bgContainer.scale.x + game.app.screen.width / 2;
+        game.bgContainer.y = (-this.cam.y * 0.2) * game.bgContainer.scale.x + game.app.screen.height / 2;
     }
 
+    setBGColor(hsv: HSV) {
+        game.bgFilter.hue(hsv.h - 220, false); // offset by 220 to counter the default bg hue
+        game.bgFilter.saturate(hsv.s * 1.5, true);
+        game.bgFilter.brightness(hsv.v * 2, true);
+        game.bgContainer.filters = [game.bgFilter];
+    }
     spawnLevel() {
         game.UI.reset();
         game.constellation = new Constellation(levels[this.levelIndex] as unknown as ConstellationData);
+        game.UI.rootElement.style.setProperty("--constellation-color", `${game.constellation.color}`);
+        this.lastColor = HColor.fromHex(game.constellation.color);
+        this.setBGColor(this.lastColor.ToHSV());
     }
 
     endLevel() {
@@ -118,6 +140,7 @@ export class Levels {
         this.animationTicks = 0;
 
         this.levelIndex++;
+        this.nextColor = HColor.fromHex((levels[this.levelIndex] as unknown as ConstellationData).color ?? "#ffffff");
     }
 
 

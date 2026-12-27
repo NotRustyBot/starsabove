@@ -6,6 +6,7 @@ import { asset, lerp } from "./util";
 
 export type ConstellationData = {
     name: string,
+    color?: string,
     score?: number,
     nodes: Record<string, StarData>,
     edges: Array<{ start: string, end: string }>,
@@ -20,11 +21,13 @@ export class Constellation {
     slots: Record<string, Slot> = {};
 
     data: ConstellationData;
+    color: string;
     previewSnapSlot?: Slot;
     previewIntensity = 0;
     targetPreviewIntensity = 0;
     constructor(data: ConstellationData) {
         this.data = data;
+        this.color = data.color ?? "#ffffff";
         game.UI.showLevelName(this);
         game.constellationContainer.addChild(this.container);
         this.container.addChild(this.graphics);

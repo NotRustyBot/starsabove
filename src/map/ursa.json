@@ -1,5 +1,6 @@
 {
     "name": "Ursa Major",
+    "color": "#0033ff",
     "nodes": {
         "0": {
             "x": -442.694,

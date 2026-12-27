@@ -1,5 +1,6 @@
 {
     "name": "Sea Monster",
+    "color": "#00ffff",
     "nodes": {
         "0": {
             "x": 25,

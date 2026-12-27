@@ -1,5 +1,6 @@
 {
     "name":"Giraffe",
+    "color":"#9a4d9a",
     "nodes": {
         "0": {
             "x": -2025,
