@@ -198,7 +198,12 @@ h6 {
   margin-top: 40px;
   text-shadow: 0px 0px 10px white, 0px 0px 20px var(--constellation-color), 0px 0px 30px var(--constellation-color), 0px 0px 40px var(--constellation-color), 0px 0px 50px var(--constellation-color), 0px 0px 60px var(--constellation-color), 0px 0px 70px var(--constellation-color);
   text-transform: uppercase;
-  transition: opacity 2s;
+  transition: opacity 1s, letter-spacing 1s, margin-right 1s;
+}
+
+.constellation.transparent {
+  letter-spacing: .4em;
+  margin-right: -.4em;
 }
 
 /*leaderboard*/
