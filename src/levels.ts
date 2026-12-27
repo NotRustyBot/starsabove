@@ -105,8 +105,8 @@ export class Levels {
 
     setBGColor(hsv: HSV) {
         game.bgFilter.hue(hsv.h - 220, false); // offset by 220 to counter the default bg hue
-        game.bgFilter.saturate(hsv.s * 1.5, true);
-        game.bgFilter.brightness(hsv.v * 2, true);
+        game.bgFilter.saturate(hsv.s * 1, true);
+        game.bgFilter.brightness(hsv.v, true);
         game.bgContainer.filters = [game.bgFilter];
     }
     spawnLevel() {
