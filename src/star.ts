@@ -79,8 +79,15 @@ export class Star {
         if (this.bonus.has(BonusType.pulsar)) {
             this.aura.visible = true;
             this.aura.tint = bonusInfo.pulsar.color!;
-
         }
+
+        if (this.bonus.has(BonusType.doubleIncoming)) {
+            this.aura.texture = asset("star-twin");
+            this.aura.visible = true;
+            this.aura.tint = bonusInfo.doubleIncoming.color!;
+            this.sprite.visible = false;
+        }
+
         this.aura.anchor.set(0.5);
         this.aura.scale.set(0.5);
         this.container.addChild(this.aura);
@@ -149,7 +156,7 @@ export class Star {
                     pull = true;
                     game.sound.playMagnetic(snap!.position.distance(this.container));
                     game.constellation.previewSnap(snap);
-                    
+
                 }
             } else {
                 if (this.container.y > this.floor - 5 && this.velocity.length() < 0.1) {
@@ -200,6 +207,10 @@ export class Star {
 
 
         this.aura.rotation = game.animationFs * 0.5;
+
+        if (this.bonus.has(BonusType.doubleIncoming)) {
+            this.aura.rotation = game.animationFs * -1;
+        }
 
         const t = game.animationFs + this.offseti;
         if (pull) {
