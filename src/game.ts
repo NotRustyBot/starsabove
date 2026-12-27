@@ -93,15 +93,18 @@ export class Game {
 
         this.levels = new Levels();
 
-        new Star({ x: -100, y: -100, type: StarType.one, name: "Pearl", bonus: [] });
-        new Star({ x: -50, y: 50, type: StarType.one, name: "Ash" });
-        new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle" });
+        this.startingStars();
 
         for (let index = 0; index < 0; index++) {
             new Star({ x: -50, y: 50, type: StarType.one, name: "Test " + index });
         }
 
-        //this.UI.showLeaderboard("stars-above-chameleon");
+    }
+
+    startingStars() {
+        new Star({ x: -100, y: -100, type: StarType.one, name: "Pearl", bonus: [] });
+        new Star({ x: -50, y: 50, type: StarType.one, name: "Ash" });
+        new Star({ x: 0, y: -50, type: StarType.four, name: "Twinkle" });
     }
 
 

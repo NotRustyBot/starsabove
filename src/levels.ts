@@ -199,6 +199,13 @@ export class Levels {
             this.animationPhase = AnimationPhase.lookAtLevel;
             this.animationTicks = 0;
             this.levelIndex = 0;
+
+            for (const star of game.stars) {
+                star.destroy();
+            }
+            
+            game.startingStars();
+
             return;
         }
 
