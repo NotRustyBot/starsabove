@@ -50,8 +50,10 @@ export class Game {
 
 
         document.addEventListener("keydown", (e) => {
-            game.levels.endLevel();
-            game.levels.confirmEndLevel();
+            if(e.code == "Space"){
+                game.levels.endLevel();
+                game.levels.confirmEndLevel();
+            }
         });
     }
 
