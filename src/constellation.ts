@@ -127,7 +127,7 @@ export class Constellation {
 
                 this.graphics.moveTo(pos1.x, pos1.y);
                 this.graphics.lineTo(pos2.x, pos2.y);
-                this.graphics.stroke({ width: 2.5, color: highlightColor, alpha: this.previewIntensity, texture: asset("star3") });
+                this.graphics.stroke({ width: 2.5, color: highlightColor, alpha: this.previewIntensity, /*texture: asset("star3")*/});
             }
 
         }

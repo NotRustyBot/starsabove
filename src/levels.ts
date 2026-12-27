@@ -236,6 +236,8 @@ export class Levels {
 
         this.nextColor = HColor.fromHex((levels[this.levelIndex] as unknown as ConstellationData).color ?? "#ffffff");
         game.UI.hideNext();
+
+        game.UI.hideLevelName();
     }
 
 

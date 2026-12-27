@@ -116,10 +116,12 @@ export class UI {
 
     showLevelName(constellation: Constellation) {
         this.constellationElement.set(constellation);
+        game.UI.constellationElement.element.classList.remove("transparent");
     }
 
     hideLevelName() {
-        this.constellationElement.hide();
+        game.UI.constellationElement.element.classList.add("transparent");
+    
 
     }
 
