@@ -24,7 +24,8 @@ export class NickQueryElement {
     constructor(parent?: HTMLElement) {
         this.element = <div class="nick-query hidden">
             <b>Enter Nickname</b>
-            <input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" oninput={(e: InputEvent) => this.validate(e)} ref={(e) => { this.input = e }} />
+            <input autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" type="text" oninput={(e: InputEvent) => this.validate(e)} ref={(e) => { this.input = e }}
+                onkeydown={(e: KeyboardEvent) => { e.code == "Enter" && this.confirm()}} />
             <b class="nick-query-error" ref={(e) => this.errorInfo = e}></b>
             <div class="button-panel">
                 <button type="button" onclick={() => { this.close() }}>No thanks</button>
