@@ -199,6 +199,12 @@ export class Constellation {
             slot.nears.clear();
         }
 
+        for (const pulse of [...game.pulses]) {
+           pulse.destroy();
+        }
+
+        game.pulses.clear();
+
         this.graphics.clear();
         this.container.destroy();
     }

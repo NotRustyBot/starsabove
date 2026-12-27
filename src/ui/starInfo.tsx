@@ -16,7 +16,7 @@ export class StarInfoElement {
         this.element.classList.remove("hidden");
         const elements = new Array<HTMLElement>();
         elements.push(<span class="star-info-name" style={`color: #${star.sprite.tint.toString(16)};`}>{star.data.name}</span>);
-        elements.push(<span class="star-info-power">Power:{scoreLookup[star.data.type].score.toFixed(0)}</span>);
+        elements.push(<span class="star-info-power">Power: {scoreLookup[star.data.type].score.toFixed(0)}</span>);
 
 
         for (const bonus of star.bonus) {

@@ -95,13 +95,16 @@ export class Star {
             this.sprite.texture = asset("star-hole");
         }
 
-        if (this.bonus.has(BonusType.neutron)) {
-            this.sprite.texture = asset("star-neutron");
-        }
-
         if (this.bonus.has(BonusType.silent)) {
             this.sprite.tint = bonusInfo.silent.color!;
         }
+
+        if (this.bonus.has(BonusType.neutron)) {
+            this.sprite.texture = asset("star-neutron");
+            this.sprite.tint = bonusInfo.neutron.color!;
+        }
+
+
 
         game.stars.add(this);
     }

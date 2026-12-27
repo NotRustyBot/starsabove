@@ -74,7 +74,7 @@ export class Levels {
     completedLevels = new Array<CompletedLevelData>();
 
     animationTicks = 0;
-animationPhase: AnimationPhase = AnimationPhase.idle;
+    animationPhase: AnimationPhase = AnimationPhase.idle;
     oldPos = new Vector();
 
     cam = new Vector();
@@ -168,7 +168,7 @@ animationPhase: AnimationPhase = AnimationPhase.idle;
     endLevel() {
         this.levelDone = true;
         game.sound.playSuccess();
-        let board = "stars-above-" + (levels[this.levelIndex].name).toLowerCase().replaceAll(" ","-");
+        let board = "stars-above-" + (levels[this.levelIndex].name).toLowerCase().replaceAll(" ", "-");
 
         if (this.levelIndex == 1 && !game.nickname) {
             game.UI.showLeaderboard(board)
@@ -206,7 +206,7 @@ animationPhase: AnimationPhase = AnimationPhase.idle;
             for (const star of game.stars) {
                 star.destroy();
             }
-            
+
             game.startingStars();
 
             return;
