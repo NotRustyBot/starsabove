@@ -162,6 +162,7 @@ export class Levels {
         game.UI.rootElement.style.setProperty("--constellation-color", `${game.constellation.color}`);
         this.lastColor = HColor.fromHex(game.constellation.color);
         this.setBGColor(this.lastColor.ToHSV());
+        game.UI.hideNext();
     }
 
     endLevel() {
@@ -179,6 +180,8 @@ export class Levels {
                 }
             });
         }
+
+        game.UI.showNext();
 
         if (this.levelIndex > 1 || (this.levelIndex == 1 && game.nickname)) {
             if (game.nickname) {
@@ -232,6 +235,7 @@ export class Levels {
         }
 
         this.nextColor = HColor.fromHex((levels[this.levelIndex] as unknown as ConstellationData).color ?? "#ffffff");
+        game.UI.hideNext();
     }
 
 

@@ -19,9 +19,15 @@ body {
   pointer-events: none;
   color: white;
   --constellation-color: #346eff;
+  --edge-padding: 20px;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   margin: 0;
   padding: 0;
   font-weight: normal;
@@ -57,8 +63,49 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+.highlight-next {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(at right bottom, rgba(31, 128, 208, 0.495) 0%, rgba(5, 51, 188, 0) 50%);
+  transition: opacity 2.5s;
+}
+
+.corner-button {
+  pointer-events: all;
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border: none;
+  background: none;
+  background-size: cover;
+  transition: scale .2s, opacity 2s;
+}
+
+.corner-button:hover {
+  scale: 1.2;
+}
+
+.corner-button.restart-button {
+  left: var(--edge-padding);
+  bottom: var(--edge-padding);
+  background-image: url(img/restart-icon.png);
+}
+
+.corner-button.continue-button {
+  right: var(--edge-padding);
+  bottom: var(--edge-padding);
+  background-image: url(img/continue-icon.png);
+}
+
 .hidden {
   display: none !important;
+}
+
+.transparent {
+  opacity: 0;
 }
 
 .star-info-wrapper {
