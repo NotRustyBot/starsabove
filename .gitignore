@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+static.zip
 dist-ssr
 *.local
 
