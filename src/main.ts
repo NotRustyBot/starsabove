@@ -1,4 +1,6 @@
-import './style.css'
+import './style/style.css'
+import './style/volume.css'
+import './style/leaderboard.css'
 import { Application, Assets } from 'pixi.js';
 import bundle from './bundle';
 import bundle_sound from './bundle_sound';

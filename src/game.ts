@@ -101,7 +101,7 @@ export class Game {
             new Star({ x: -50, y: 50, type: StarType.one, name: "Test " + index });
         }
 
-        this.UI.showLeaderboard("stars-above-chameleon");
+        //this.UI.showLeaderboard("stars-above-chameleon");
     }
 
 

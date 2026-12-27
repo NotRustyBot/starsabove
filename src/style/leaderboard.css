@@ -1,0 +1,60 @@
+.leaderboard {
+    position: absolute;
+    left: -5px;
+    top: 50vh;
+    padding: 30px;
+    font-size: 16px;
+    background-color: rgba(0, 0, 0, 0.093);
+    border-radius: 0 20px 20px 0;
+    border: 2px solid rgba(255, 255, 255, 0.189);
+    transition: opacity 3s;
+    backdrop-filter: blur(3px);
+    translate: 0 -50%;
+}
+
+.leaderboard h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.leaderboard h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.leaderboard-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.leaderboard-row {
+    display: flex;
+    align-items: center;
+    padding: 5px;
+}
+
+.leaderboard-rank {
+    display: block;
+    width: 30px;
+}
+
+.leaderboard-nick {
+    flex-grow: 1;
+    text-align: left;
+    width: 80px;
+}
+
+.leaderboard-score {
+    justify-self: flex-end;
+    align-self: flex-end;
+    text-align: right;
+    width: 50px;
+    font-weight: bold;
+    font-family: monospace;
+}
+
+.leaderboard.hidden {
+    opacity: 0;
+    display:initial !important;
+}
