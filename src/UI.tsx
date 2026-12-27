@@ -30,6 +30,7 @@ export class UI {
     continueButton: CornerButton;
     restartButton: CornerButton;
     highlightNext: HTMLDivElement;
+    highlightStars: HTMLDivElement;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -45,6 +46,11 @@ export class UI {
         this.leaderboardElement = new LeaderboardElement(this.rootElement);
         this.highlightNext = <div class="highlight-next transparent"></div>
         this.rootElement.appendChild(this.highlightNext);
+
+        this.highlightStars = <div class="highlight-stars"></div>
+        this.rootElement.appendChild(this.highlightStars);
+
+
         this.restartButton = new CornerButton("restart-button", this.rootElement);
         this.continueButton = new CornerButton("continue-button", this.rootElement);
         this.hideNext();
