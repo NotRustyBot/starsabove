@@ -8,8 +8,7 @@ import { StarInfoElement } from "./ui/starInfo";
 import { Star } from "./star";
 import { ConstellationInfo } from "./ui/constellationInfo";
 import { Constellation } from "./constellation";
-import { SoundButton } from "./ui/soundButton";
-
+import { VolumeButton } from "./ui/volumeButton";
 
 
 export class UI {
@@ -23,7 +22,8 @@ export class UI {
     next: Sprite;
 
     scoreElement: ScoreElement;
-    muteButton: SoundButton;
+    muteButton: VolumeButton;
+    musicButton: VolumeButton;
     starInfoElement: StarInfoElement;
     constellationElement: ConstellationInfo;
 
@@ -35,7 +35,8 @@ export class UI {
         this.scoreElement = new ScoreElement(this.rootElement)
         this.starInfoElement = new StarInfoElement(this.rootElement)
         this.constellationElement = new ConstellationInfo(this.rootElement)
-        this.muteButton = new SoundButton(this.rootElement);
+        this.muteButton = new VolumeButton("sound", this.rootElement);
+        this.musicButton = new VolumeButton("music", this.rootElement);
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
@@ -111,7 +112,7 @@ export class UI {
         this.score += score;
         this.scoreElement.score = this.score;
         if (sourceInfo && sourceInfo.position) {
-            this.showMessage({text: `${score} ${sourceInfo.name ?? ""}`, position: sourceInfo.position, color: sourceInfo.color});
+            this.showMessage({ text: `${score} ${sourceInfo.name ?? ""}`, position: sourceInfo.position, color: sourceInfo.color });
         }
     }
 
