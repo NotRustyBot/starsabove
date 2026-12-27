@@ -42,7 +42,7 @@ export class SoundManager {
 
     magneticVolume = 0;
     playMagnetic(distance: number) {
-        this.magneticVolume = clamp(10 / distance, 0, 0.3);
+        this.magneticVolume = clamp(this.magneticVolume + 0.2, 0, 1);
     }
 
     snap = sound("Snap to node 1");
