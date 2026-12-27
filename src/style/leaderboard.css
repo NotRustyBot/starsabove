@@ -59,6 +59,10 @@
     display:initial !important;
 }
 
+.leaderboard-row.my-row {
+    color: #ffaa00;
+}
+
 .leaderboard-status {
     animation: pulse-opacity 1s alternate-reverse infinite;
 }
