@@ -53,10 +53,13 @@ export class NickQueryElement {
     }
 
     close() {
+        this.callback?.(game.nickname);
         this.element.classList.add("hidden");
     }
 
-    open() {
+    private callback?: (nick: string | undefined) => void;
+    open(cb?: (nick: string | undefined) => void) {
+        this.callback = cb;
         this.element.classList.remove("hidden");
     }
 }

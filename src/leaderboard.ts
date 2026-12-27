@@ -9,7 +9,7 @@ export class LeaderboardService {
         return fetch(`${BASE}/api/${board}/submit`, {
             method: "POST",
             headers: { "content-type": "application/json" },
-            body: JSON.stringify({ nick: "andy", score }),
+            body: JSON.stringify({ nick, score }),
         });
     }
 

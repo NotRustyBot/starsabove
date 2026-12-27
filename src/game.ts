@@ -8,6 +8,7 @@ import { UI } from "./UI";
 import { Levels } from "./levels";
 import { SoundManager } from "./soundManager";
 import { BonusType } from "./bonus";
+import { LeaderboardService } from "./leaderboard";
 
 export const random = new Random();
 export let game: Game;
@@ -94,6 +95,8 @@ export class Game {
         for (let index = 0; index < 0; index++) {
             new Star({ x: -50, y: 50, type: StarType.one, name: "Test " + index });
         }
+
+        this.UI.showLeaderboard("stars-above-chameleon");
     }
 
 

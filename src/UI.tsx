@@ -10,6 +10,7 @@ import { ConstellationInfo } from "./ui/constellationInfo";
 import { Constellation } from "./constellation";
 import { NickQueryElement } from "./ui/nickQueryElement";
 import { VolumeButton } from "./ui/volumeButton";
+import { LeaderboardElement } from "./ui/leaderboardElement";
 
 
 export class UI {
@@ -28,6 +29,7 @@ export class UI {
     starInfoElement: StarInfoElement;
     constellationElement: ConstellationInfo;
     nickQueryElement: NickQueryElement;
+    leaderboardElement: LeaderboardElement;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -40,6 +42,7 @@ export class UI {
         this.muteButton = new VolumeButton("sound", this.rootElement);
         this.musicButton = new VolumeButton("music", this.rootElement);
         this.nickQueryElement = new NickQueryElement(this.rootElement);
+        this.leaderboardElement = new LeaderboardElement(this.rootElement);
 
         this.retry = new Sprite(asset("retry"));
         this.next = new Sprite(asset("next"));
@@ -143,8 +146,16 @@ export class UI {
         }
     }
 
-    showNickQuery(){
-        this.nickQueryElement.open();
+    showNickQuery(cb: (nick: string | undefined) => void) {
+        this.nickQueryElement.open(cb);
+    }
+
+    async showLeaderboard(level: string) {
+        this.leaderboardElement.fetchAndShow(level);
+    }
+
+    hideLeaderboard(){
+        this.leaderboardElement.hide();
     }
 
     update() {
