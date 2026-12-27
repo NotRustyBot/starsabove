@@ -27,6 +27,12 @@ const animateZoom = createEasing({
     "1": 1
 });
 
+const mapZoom = createEasing({
+    "0": 1,
+    "0.5": 0.5,
+    "1": 0.25,
+});
+
 const animateTranslation = createEasing({
     "0": 0,
     "0.25": 0.05,
@@ -53,7 +59,10 @@ const levels = [
 
 enum AnimationPhase {
     idle = 0,
-    animating = 1
+    animating = 1,
+    lookAtMap = 2,
+    lookingAtMap = 3,
+    lookAtLevel = 4
 }
 
 export class Levels {
@@ -69,12 +78,14 @@ export class Levels {
     oldPos = new Vector();
 
     cam = new Vector();
+    previousCam = new Vector();
 
     lastColor = new HColor();
     nextColor = new HColor();
 
+
     update() {
-        this.animationTicks += game.dt*10;
+        this.animationTicks += game.dt * 10;
         const limit = 2;
 
         let t = this.animationTicks / limit;
@@ -87,8 +98,44 @@ export class Levels {
 
             game.skyboxContainer.scale.set(animateZoom(t));
             game.bgContainer.scale.set(animateZoom(t) * 0.7 + 0.8);
-            this.cam.set(Vector.lerp(campath[this.levelIndex - 1], campath[this.levelIndex], animateTranslation(t)));
+            this.cam.set(Vector.lerp(this.previousCam, campath[this.levelIndex], animateTranslation(t)));
             if (this.animationTicks > limit) {
+                this.previousCam.set(campath[this.levelIndex]);
+                this.animationPhase = AnimationPhase.idle;
+                this.animationTicks = 0;
+                game.skyboxContainer.scale.set(1);
+                this.spawnLevel();
+            }
+        }
+
+        if (this.animationPhase == AnimationPhase.lookAtMap) {
+            const voidColor = HColor.fromHex("#5555ff");
+
+            const hsv = HColor.Lerp(this.lastColor, voidColor, t);
+            this.setBGColor(hsv.ToHSV());
+
+            game.skyboxContainer.scale.set(mapZoom(t));
+            game.bgContainer.scale.set(mapZoom(t) * 0.7 + 0.8);
+            this.cam.set(Vector.lerp(this.previousCam, { x: 0, y: 0 }, animateTranslation(t)));
+
+            if (this.animationTicks > limit) {
+                this.previousCam.set({ x: 0, y: 0 });
+                this.animationPhase = AnimationPhase.lookingAtMap;
+                this.animationTicks = 0;
+                this.lastColor = voidColor;
+                game.UI.hideLevelName();
+            }
+        }
+
+        if (this.animationPhase == AnimationPhase.lookAtLevel) {
+            const hsv = HColor.Lerp(this.lastColor, this.nextColor, t);
+            this.setBGColor(hsv.ToHSV());
+
+            game.skyboxContainer.scale.set(mapZoom(1-t));
+            game.bgContainer.scale.set(mapZoom(1-t) * 0.7 + 0.8);
+            this.cam.set(Vector.lerp(this.previousCam, campath[this.levelIndex], animateTranslation(t)));
+            if (this.animationTicks > limit) {
+                this.previousCam.set(campath[this.levelIndex]);
                 this.animationPhase = AnimationPhase.idle;
                 this.animationTicks = 0;
                 game.skyboxContainer.scale.set(1);
@@ -143,6 +190,14 @@ export class Levels {
     levelDone = false;
 
     confirmEndLevel() {
+        if (this.animationPhase == AnimationPhase.lookingAtMap) {
+            this.animationPhase = AnimationPhase.lookAtLevel;
+            this.animationTicks = 0;
+            this.levelIndex = 0;
+            return;
+        }
+
+
         const data: CompletedLevelData = {
             score: game.UI?.score ?? 0,
             name: game.constellation.data.name,
@@ -155,10 +210,15 @@ export class Levels {
         this.completedLevels.push(data);
 
         this.levelDone = false;
-        this.animationPhase = AnimationPhase.animating;
-        this.animationTicks = 0;
+        if (this.levelIndex == 9) {
+            this.animationPhase = AnimationPhase.lookAtMap;
+            this.animationTicks = 0;
+        } else {
+            this.levelIndex++;
+            this.animationPhase = AnimationPhase.animating;
+            this.animationTicks = 0;
+        }
 
-        this.levelIndex++;
         this.nextColor = HColor.fromHex((levels[this.levelIndex] as unknown as ConstellationData).color ?? "#ffffff");
     }
 

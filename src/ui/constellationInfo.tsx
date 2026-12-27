@@ -8,6 +8,10 @@ export class ConstellationInfo {
         this.element.innerHTML = system.data.name;
     }
 
+    hide() {
+        this.element.innerHTML = "";
+    }
+
     constructor(parent?: HTMLElement) {
         this.element = <div class="constellation"></div>
 

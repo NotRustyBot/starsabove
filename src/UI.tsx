@@ -118,6 +118,11 @@ export class UI {
         this.constellationElement.set(constellation);
     }
 
+    hideLevelName() {
+        this.constellationElement.hide();
+
+    }
+
     infoClaimToken?: object;
     showStarInfoText(star: Star) {
         this.infoClaimToken = star;
@@ -138,7 +143,7 @@ export class UI {
         this.leaderboardElement.fetchAndShow(level);
     }
 
-    hideLeaderboard(){
+    hideLeaderboard() {
         this.leaderboardElement.hide();
     }
 
