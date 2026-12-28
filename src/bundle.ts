@@ -17,6 +17,10 @@ const bundle = {
       src: "./img/bg_dark.png"
     },
     {
+      alias: "continue-icon",
+      src: "./img/continue-icon.png"
+    },
+    {
       alias: "flag",
       src: "./img/flag.png"
     },
@@ -47,6 +51,10 @@ const bundle = {
     {
       alias: "repeater",
       src: "./img/repeater.png"
+    },
+    {
+      alias: "restart-icon",
+      src: "./img/restart-icon.png"
     },
     {
       alias: "retry",
