@@ -307,3 +307,12 @@ h6 {
   align-items: center;
   gap: 10px;
 }
+
+/*tutorial*/
+
+.tutorial {
+  position: absolute;
+  bottom: 250px;
+  left: 50%;
+  transform: translate(-50%, 0);
+}

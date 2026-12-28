@@ -127,7 +127,7 @@ export class Constellation {
 
                 this.graphics.moveTo(pos1.x, pos1.y);
                 this.graphics.lineTo(pos2.x, pos2.y);
-                this.graphics.stroke({ width: 2.5, color: highlightColor, alpha: this.previewIntensity, /*texture: asset("star3")*/});
+                this.graphics.stroke({ width: 2.5, color: highlightColor, alpha: this.previewIntensity, /*texture: asset("star3")*/ });
             }
 
         }
@@ -175,10 +175,15 @@ export class Constellation {
         if (done && game.pulses.size == 0) {
             if (this.data.score && this.data.score > game.UI.score) {
                 this.destroy(true);
+                if (game.hintLevel == 2) game.UI.tutorialElement.failed();
                 game.sound.playFailure();
                 game.levels.spawnLevel();
                 game.UI.reset();
             } else {
+                if (game.hintLevel >= 2) {
+                    game.UI.tutorialElement.finish();
+                    game.hintLevel = -1;
+                }
                 game.levels.endLevel();
             }
         }
@@ -200,7 +205,7 @@ export class Constellation {
         }
 
         for (const pulse of [...game.pulses]) {
-           pulse.destroy();
+            pulse.destroy();
         }
 
         game.pulses.clear();

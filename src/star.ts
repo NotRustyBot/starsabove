@@ -207,6 +207,11 @@ export class Star {
         const slot = game.constellation.snapCheck(this);
         const emisionSet = new Array<Emission>();
         if (slot) {
+            if (game.hintLevel == 1) {
+                game.hintLevel = 2;
+                game.UI.tutorialElement.starPlaced();
+            }
+            
             this.slotInto(slot)
             game.sound.playSnap();
 

@@ -156,6 +156,7 @@ export class Levels {
         game.bgFilter.brightness(hsv.v, true);
         game.bgContainer.filters = [game.bgFilter];
     }
+
     spawnLevel() {
         game.UI.reset();
         game.constellation = new Constellation(levels[this.levelIndex] as unknown as ConstellationData);
@@ -163,6 +164,11 @@ export class Levels {
         this.lastColor = HColor.fromHex(game.constellation.color);
         this.setBGColor(this.lastColor.ToHSV());
         game.UI.hideNext();
+
+        if (this.levelIndex == 0 && !game.nickname && game.hintLevel == 0) {
+            game.UI.tutorialElement.begin();
+            game.hintLevel = 1;
+        }
     }
 
     endLevel() {
