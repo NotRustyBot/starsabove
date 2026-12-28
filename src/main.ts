@@ -19,14 +19,9 @@ async function main() {
     const loading = new LoadingElement(document.body);
 
     loading.loadingText = "Loading Sounds"
-    let soundPromises = new Array<Promise<void>>();
     bundle_sound.assets.forEach((asset) => {
-        soundPromises.push(new Promise<void>((resolve, reject) => {
-            new Howl({ src: asset.src, preload: true, onload: () => { resolve() } });
-        }));
+        new Howl({ src: asset.src, preload: true });
     });
-
-    await Promise.all(soundPromises);
 
     loading.loadingText = "Loading Assets"
     await Assets.loadBundle("bundle");
