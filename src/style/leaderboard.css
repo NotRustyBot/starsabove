@@ -39,7 +39,8 @@
 .leaderboard-nick {
     flex-grow: 1;
     text-align: left;
-    width: 80px;
+    width: 100px;
+    max-width: 200px;
 }
 
 .leaderboard-score {

@@ -53,7 +53,7 @@ export class LeaderboardElement {
 
     constructor(parent?: HTMLElement) {
         this.element = <div class="frosted-panel leaderboard">
-            <h1>Top scores for this constellation</h1>
+            <h1>Top scores</h1>
             <div class="leaderboard-content" ref={(el) => this.contentElement = el}></div>
         </div>
 
