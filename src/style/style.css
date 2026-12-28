@@ -117,8 +117,8 @@ h6 {
 }
 
 .transparent {
-  opacity: 0;
-  pointer-events: none;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
 .star-info-wrapper {
