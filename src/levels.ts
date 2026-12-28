@@ -165,7 +165,7 @@ export class Levels {
         this.setBGColor(this.lastColor.ToHSV());
         game.UI.hideNext();
 
-        if (this.levelIndex == 0 && !game.nickname && game.hintLevel == 0) {
+        if (this.levelIndex == 0 && game.hintLevel == 0) {
             game.UI.tutorialElement.begin();
             game.hintLevel = 1;
         }
