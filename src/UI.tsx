@@ -33,6 +33,7 @@ export class UI {
     restartButton: CornerButton;
     highlightNext: HTMLDivElement;
     highlightStars: HTMLDivElement;
+    thanksForPlaying: HTMLDivElement;
 
     rootElement: HTMLDivElement;
     constructor() {
@@ -52,6 +53,14 @@ export class UI {
 
         this.highlightStars = <div class="highlight-stars"></div>
         this.rootElement.appendChild(this.highlightStars);
+
+        this.thanksForPlaying = <div class="frosted-panel end-screen transparent">
+            <h1>Thanks for playing!</h1>
+            You completed all the constellations.<br />
+            Can you beat a high score?
+            <button class="preselect" onclick={() => { game.levels.confirmEndLevel(); this.hideEnd(); }}>Play Again</button>
+        </div>
+        this.rootElement.appendChild(this.thanksForPlaying);
 
 
         this.restartButton = new CornerButton("restart-button", this.rootElement);
@@ -124,7 +133,7 @@ export class UI {
 
     hideLevelName() {
         game.UI.constellationElement.element.classList.add("transparent");
-    
+
 
     }
 
@@ -159,6 +168,13 @@ export class UI {
     hideNext() {
         this.continueButton.element.classList.add("transparent");
         this.highlightNext.classList.add("transparent");
+    }
+
+    showEnd() {
+        this.thanksForPlaying.classList.remove("transparent");
+    }
+    hideEnd() {
+        this.thanksForPlaying.classList.add("transparent");
     }
 
     update() {

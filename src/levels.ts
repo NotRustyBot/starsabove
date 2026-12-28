@@ -234,6 +234,7 @@ export class Levels {
         if (this.levelIndex == 9) {
             this.animationPhase = AnimationPhase.lookAtMap;
             this.animationTicks = 0;
+            game.UI.showEnd();
         } else {
             this.levelIndex++;
             this.animationPhase = AnimationPhase.animating;

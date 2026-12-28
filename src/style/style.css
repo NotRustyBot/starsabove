@@ -259,7 +259,7 @@ h6 {
   border-bottom: rgba(46, 240, 153, 0.523) solid 2px;
 }
 
-.nick-query button {
+.frosted-panel button {
   font-size: 16px;
   user-select: none;
   font-family: "Montserrat", "Verdana", sans-serif;
@@ -273,11 +273,11 @@ h6 {
   color: white;
 }
 
-.nick-query button.preselect {
+.frosted-panel button.preselect {
   border: 2px solid rgba(255, 255, 255, 0.189);
 }
 
-.nick-query button:hover {
+.frosted-panel button:hover {
   background: #191919a4;
   border: 2px solid rgba(255, 255, 255, 0.31);
   cursor: pointer;
@@ -285,7 +285,7 @@ h6 {
 
 
 
-.nick-query button:active {
+.frosted-panel button:active {
   background: #191919a4;
   border: 2px solid rgba(255, 255, 255, 0.189);
   cursor: pointer;
@@ -315,4 +315,22 @@ h6 {
   bottom: 250px;
   left: 50%;
   transform: translate(-50%, 0);
+}
+
+/*end screen*/
+
+.end-screen {
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  gap:10px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 50px;
+  pointer-events: all;
+  transition: opacity 2s;
 }
