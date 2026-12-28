@@ -111,6 +111,7 @@ export class Game {
 
 
     animationFs = 0
+    hintLevel = 0;
     update() {
         this.gameTime += game.dt;
         this.animationFs += game.dt;

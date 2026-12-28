@@ -95,13 +95,16 @@ export class Star {
             this.sprite.texture = asset("star-hole");
         }
 
-        if (this.bonus.has(BonusType.neutron)) {
-            this.sprite.texture = asset("star-neutron");
-        }
-
         if (this.bonus.has(BonusType.silent)) {
             this.sprite.tint = bonusInfo.silent.color!;
         }
+
+        if (this.bonus.has(BonusType.neutron)) {
+            this.sprite.texture = asset("star-neutron");
+            this.sprite.tint = bonusInfo.neutron.color!;
+        }
+
+
 
         game.stars.add(this);
     }
@@ -204,6 +207,11 @@ export class Star {
         const slot = game.constellation.snapCheck(this);
         const emisionSet = new Array<Emission>();
         if (slot) {
+            if (game.hintLevel == 1) {
+                game.hintLevel = 2;
+                game.UI.tutorialElement.starPlaced();
+            }
+            
             this.slotInto(slot)
             game.sound.playSnap();
 

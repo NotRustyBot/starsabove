@@ -17,6 +17,7 @@ export class SoundManager {
         this.music.loop(true);
         this.music.play();
         this.music.seek(seek);
+        this.music.fade(0, this.musicVolume, 1000);
         this.musicVolume = 0.25;
 
         this.magnetic.loop(true);
@@ -78,7 +79,7 @@ export class SoundManager {
         if (this.magneticVolume > 0) {
             this.magneticVolume -= game.dt * 3;
             this.magnetic.volume(this.magneticVolume * this.soundVolume);
-        } else {
+        } else if (this.magneticVolume < 0) {
             this.magneticVolume = 0;
             this.magnetic.volume(0);
         }

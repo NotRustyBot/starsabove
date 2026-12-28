@@ -12,6 +12,7 @@ import { NickQueryElement } from "./ui/nickQueryElement";
 import { VolumeButton } from "./ui/volumeButton";
 import { LeaderboardElement } from "./ui/leaderboardElement";
 import { CornerButton } from "./ui/cornerButton";
+import { TutorialElement } from "./ui/tutorialElement";
 
 
 export class UI {
@@ -27,6 +28,7 @@ export class UI {
     constellationElement: ConstellationInfo;
     nickQueryElement: NickQueryElement;
     leaderboardElement: LeaderboardElement;
+    tutorialElement: TutorialElement;
     continueButton: CornerButton;
     restartButton: CornerButton;
     highlightNext: HTMLDivElement;
@@ -44,6 +46,7 @@ export class UI {
         this.musicButton = new VolumeButton("music", this.rootElement);
         this.nickQueryElement = new NickQueryElement(this.rootElement);
         this.leaderboardElement = new LeaderboardElement(this.rootElement);
+        this.tutorialElement = new TutorialElement(this.rootElement);
         this.highlightNext = <div class="highlight-next transparent"></div>
         this.rootElement.appendChild(this.highlightNext);
 
