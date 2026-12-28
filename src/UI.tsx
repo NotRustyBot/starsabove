@@ -172,9 +172,11 @@ export class UI {
 
     showEnd() {
         this.thanksForPlaying.classList.remove("transparent");
+        this.restartButton.element.classList.add("transparent");
     }
     hideEnd() {
         this.thanksForPlaying.classList.add("transparent");
+        this.restartButton.element.classList.remove("transparent");
     }
 
     update() {
